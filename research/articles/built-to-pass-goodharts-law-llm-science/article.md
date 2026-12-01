@@ -73,7 +73,7 @@ The proof that a causal diamond holds finitely many quantum states needs, at its
 
 **What the cited rule covers.** The paper justifies closing the cut with its rule for joining regions (Section 4.4). That rule is proved by bounding a sum with the sizes of fixed incoming and outgoing states. For a closed cut those sizes are the total weight again, finite only if the number of states is.
 
-**A model showing the gap is real.** Atlas, Xeroth's public record of research claims checked against their sources and proofs, built a model with two bands of states and the paper's weights. It satisfies the minimum weight, the bounded area, the way the boost acts, the fixed probe, the joining rule for fixed states and the paper's cycle construction. Two complete orderings of the same states give different limits, and the signed sums on both run to minus infinity. [Atlas record](https://atlas.xeroth.ai/aether/2611.34924?record=CLOSED-CUT.md&snapshot=d59a42d1ce321f1fdec36d9da1735bed03a7c3f5c6a09edad215aa06afdddc27)
+**A model showing the gap is real.** We built a model with two bands of states and the paper's weights. It satisfies the minimum weight, the bounded area, the way the boost acts, the fixed probe, the joining rule for fixed states and the paper's cycle construction. Two complete orderings of the same states give different limits, and the signed sums on both run to minus infinity.
 
 **What stays open.** Whether full gravity supplies a finite total weight for this preparation is a physics question the paper does not answer. If it does, the cycle argument is not needed. If it does not, the argument does not go through.
 
@@ -114,7 +114,7 @@ The check ran on our own server with three LLM agents: Codex (GPT-6.2 Astra), Cl
 | The key step proved in Lean, then translated back into English by a model shown only the bare statement | A formal statement that does not say what the paper says | Lean accepted the proof using only its standard axioms. The blind translation described the paper's two premises. |
 | A defender agent told only to rebut the findings, also given two criticisms known to be false | A reviewer that agrees with whatever it is handed | It refuted both false criticisms with correct algebra and conceded both real findings. |
 | Each numerical test run on deliberately broken inputs | A test that passes whatever happens | Three numerical tests failed when broken, as they should, and a Lean check failed on an altered statement. The paper's entropy comparison did not fail on any altered input. |
-| The paper's algebra re-run with substituted inputs | A result that is one of its own inputs | It exposed the round trip in Finding 2, and corrected an earlier Atlas statement that q had been fitted to Sen: q is computed from the same input the comparison returns. |
+| The paper's algebra re-run with substituted inputs | A result that is one of its own inputs | It exposed the round trip in Finding 2: q is computed from the same input the comparison returns. |
 
 ## Principles for producing and checking science with LLMs
 
@@ -146,4 +146,3 @@ Principles 2 and 8 produced the two findings in this article. Neither needed any
 - Kingy AI, [Venkatesa Chandrasekaran's null-cone quantum gravity proposal](https://kingy.ai/blog/quantum-gravity-from-null-cones/)
 - Business Insider via Yahoo, [What smart people are saying about an AI-assisted theory of quantum gravity](https://www.yahoo.com/news/science/articles/smart-people-saying-ai-assisted-235035580.html)
 - Sen, [Logarithmic corrections to Schwarzschild and other non-extremal black hole entropy](https://arxiv.org/abs/1205.0971)
-- Atlas, [closed-cut record for arXiv 2611.34924](https://atlas.xeroth.ai/aether/2611.34924?record=CLOSED-CUT.md&snapshot=d59a42d1ce321f1fdec36d9da1735bed03a7c3f5c6a09edad215aa06afdddc27)
