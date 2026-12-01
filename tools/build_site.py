@@ -105,7 +105,32 @@ page('/naturecam/', 'NatureCam: software for live wildlife cameras',
 <section class="section" id="naturecam"><h2>How NatureCam fits together</h2>{naturecam_flow}</section>
 <section class="section"><div class="prose"><h2>From live viewing to research</h2>
 <p>A live camera lets people share a view of the waterhole. Saving the footage lets researchers return to a sighting, compare what happened on different days and test tools that could help operators find and follow animals. <a href="/research/">Explore the research</a>.</p>
+</div></section>
+<section class="section"><div class="prose"><h2>The wider landscape</h2>
+<p>Djuma is one of many live nature cameras on YouTube. Landscape follows their audiences every 15 minutes and publishes a monthly report on how many people watched, when they watched and what changed it. <a href="/naturecam/landscape/">Explore Landscape</a>.</p>
 </div></section>''', 'NatureCam')
+
+LANDSCAPE_REPORTS = [
+    ('/naturecam/landscape/November-2026/', 'November 2026', '1 December 2026',
+     'The first monthly report: the end of the bear and polar bear seasons, the last Mara crossings, record WildEarth drives, and the 16 November change to how YouTube counts live viewers.'),
+]
+page('/naturecam/landscape/', 'Landscape | NatureCam',
+     'Landscape follows the audiences of live nature cameras on YouTube and publishes a monthly report on who watched, when, and what changed it.', f'''
+<div class="subhero">
+<div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/naturecam/">NatureCam</a> / Landscape</div>
+<h1>Landscape</h1><p class="lead">How many people watch live nature cameras, when they watch, and what makes the numbers change.</p>
+</div>
+<article class="article">
+<h2>What we follow</h2>
+<p>Djuma Cam shares YouTube with live cameras at safari waterholes, eagle and osprey nests, seabird colonies, bear rivers, reefs and zoos around the world. Landscape follows the live broadcasts on the YouTube channels of 28 camera operators and networks, from Africam, WildEarth and NamibiaCam to Explore.org. In November 2026 those channels carried 378 live broadcasts.</p>
+<h2>How we measure</h2>
+<p>Every 15 minutes we read the number YouTube shows under each live broadcast: how many people are watching at that moment. We have read it since 7 July 2026. We also record each channel’s subscribers and total views once a day. These are public figures. We do not see YouTube’s private analytics, how long people watch, or who they are.</p>
+<p>Audiences rise and fall with the time of day and the day of the week, so we compare like with like: the same hour on the same weekday in two periods. When an audience changes, we look for the cause in what happened on camera and around it, from the operators’ own posts to news reports, weather records and changes YouTube makes. A cause is reported only when a dated public source supports it.</p>
+<p>From 16 November 2026 YouTube’s live viewer count also includes its estimate of extra people watching together on a television. The reports account for that change.</p>
+<h2>Monthly reports</h2>
+<ul>{''.join(f'<li><a href="{path}">{name}</a>, published {published}. {summary}</li>' for path, name, published, summary in LANDSCAPE_REPORTS)}</ul>
+</article>''', 'NatureCam')
+
 
 for slug, name, summary, content in NATURECAM_COMPONENTS:
     component_links = ' · '.join(
@@ -262,4 +287,4 @@ for r in RESEARCH:
          f'<article class="article">{markdown_html(r["body"], r["chart"])}</article>', 'Research')
 (ROOT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found · OpenXeroth</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap subhero"><h1>Off the trail.</h1><p>We could not find that page.</p><a class="button" href="/">Return to OpenXeroth</a></main></html>')
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://open.xeroth.ai/sitemap.xml\n')
-(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://open.xeroth.ai{p}</loc></url>' for p in ['/','/naturecam/','/djuma-birds/','/research/']+[f'/naturecam/{slug}/' for slug, _, _, _ in NATURECAM_COMPONENTS]+[r['path'] for r in RESEARCH])+'</urlset>')
+(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://open.xeroth.ai{p}</loc></url>' for p in ['/','/naturecam/','/djuma-birds/','/research/']+[f'/naturecam/{slug}/' for slug, _, _, _ in NATURECAM_COMPONENTS]+['/naturecam/landscape/']+[r[0] for r in LANDSCAPE_REPORTS]+[r['path'] for r in RESEARCH])+'</urlset>')
