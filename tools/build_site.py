@@ -188,7 +188,7 @@ def read_article(folder):
 PAPERS = [
     {'path': '/research/platonic-views/', 'kind': 'Research · draft paper, to be posted on arXiv', 'date': '2026-12-13',
      'title': 'Platonic Views: do separate AI models learn the same picture of the world?',
-     'summary': 'The Platonic Representation Hypothesis, world models and why they differ from chatbots, the recent theorem, and our own measurements: a radar model and a camera model trained apart agree eight times better on good views, and still fall at least 0.21 short, in the quantity the ceiling theorem is stated in, of a network trained on matched pairs. With the full draft of the paper.'},
+     'summary': 'The Platonic Representation Hypothesis, world models and why they differ from chatbots, the recent theorem, and our own measurements: a radar model and a camera model trained apart find the same place eight times as often when each learned from two dates of a place, and a network trained on matched pairs scores about twice as high against the same finished models. With the full draft of the paper.'},
     {'path': '/research/acoustic-re-id-research/', 'kind': 'Paper · bioRxiv preprint, not peer reviewed', 'date': '2026-10-09',
      'title': 'Can AI be used to identify individual animals accurately?',
      'summary': 'How recording conditions and the way recordings are divided for testing inflate the accuracy of AI that recognises individual animals from their calls, tested across nine species and 13 datasets. Plain-English guide, paper, code and evidence.'},
