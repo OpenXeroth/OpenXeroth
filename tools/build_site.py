@@ -186,9 +186,9 @@ def read_article(folder):
 
 # Papers have hand-written guide pages above. Articles are every folder in research/articles/.
 PAPERS = [
-    {'path': '/research/platonic-views/', 'kind': 'Research · paper to be posted on arXiv', 'date': '2026-12-13',
+    {'path': '/research/platonic-views/', 'kind': 'Research · draft paper, to be posted on arXiv', 'date': '2026-12-13',
      'title': 'Platonic Views: do separate AI models learn the same picture of the world?',
-     'summary': 'The Platonic Representation Hypothesis, world models and why they differ from chatbots, the recent theorem, and our own measurements: a radar model and a camera model trained apart agree eight times better on good views, and still reach only about half of what the two sensors allow.'},
+     'summary': 'The Platonic Representation Hypothesis, world models and why they differ from chatbots, the recent theorem, and our own measurements: a radar model and a camera model trained apart agree eight times better on good views, and still fall at least 0.21 short, in the quantity the ceiling theorem is stated in, of a network trained on matched pairs. With the full draft of the paper.'},
     {'path': '/research/acoustic-re-id-research/', 'kind': 'Paper · bioRxiv preprint, not peer reviewed', 'date': '2026-10-09',
      'title': 'Can AI be used to identify individual animals accurately?',
      'summary': 'How recording conditions and the way recordings are divided for testing inflate the accuracy of AI that recognises individual animals from their calls, tested across nine species and 13 datasets. Plain-English guide, paper, code and evidence.'},
@@ -252,6 +252,9 @@ def markdown_html(md, chart=None):
         lines = block.split('\n')
         if block == '<!-- chart -->':
             html.append(chart_svg(chart))
+        elif block.startswith('### '):
+            text = block[4:].strip()
+            html.append(f'<h3 id="{slug(text)}">{inline(text)}</h3>')
         elif block.startswith('## '):
             text = block[3:].strip()
             refs = text == 'Sources'
@@ -283,6 +286,28 @@ page('/research/', 'Research', 'Xeroth’s AI research papers and articles, with
      'Papers link to their code, data and evidence. Articles link to every source they cite.</p></div>'
      f'<section class="section research-list">{"".join(research_card(r) for r in RESEARCH)}</section>', 'Research')
 
+PV = Path(__file__).resolve().parents[1] / 'research' / 'platonic-views'
+
+
+def paper_page():
+    """research/platonic-views/paper.md: '# Title', the date, the authors, then the paper. The figure is figure.html."""
+    text = (PV / 'paper.md').read_text()
+    title, day, authors, body = text.split('\n\n', 3)
+    title = title.removeprefix('# ')
+    before, after = body.split('<!-- chart -->')
+    page('/research/platonic-views/paper/', title, 'The full text of the Platonic Views paper: methods, every result with its interval, limits, and where the code and result files are.',
+         f'<div class="subhero"><div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/research/">Research</a> / <a href="/research/platonic-views/">Platonic Views</a> / Paper</div>'
+         f'<div class="eyebrow">Paper · draft</div><h1 class="paper-title">{escape(title)}</h1>'
+         f'<p class="fine">{escape(authors)} · {escape(day)}</p>'
+         f'<div class="notice">This is the authors’ draft. It has not been posted on arXiv and has not been peer reviewed. '
+         f'<a href="/research/platonic-views/">Read the plain-English guide</a> or <a href="/research/platonic-views/paper.md">download the text as Markdown</a>.</div></div>'
+         f'<article class="article paper">{markdown_html(before)}{(PV / "figure.html").read_text()}{markdown_html(after)}</article>', 'Research')
+    out = ROOT / 'research' / 'platonic-views' / 'paper.md'
+    out.write_text(text.replace('<!-- chart -->', '(Figure: agreement against the number of training places. The values are in the table below.)'))
+
+
+paper_page()
+
 for r in RESEARCH:
     if r['kind'] != 'Article':
         continue
@@ -293,4 +318,4 @@ for r in RESEARCH:
          f'<article class="article">{markdown_html(r["body"], r["chart"])}</article>', 'Research')
 (ROOT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found · OpenXeroth</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap subhero"><h1>Off the trail.</h1><p>We could not find that page.</p><a class="button" href="/">Return to OpenXeroth</a></main></html>')
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://open.xeroth.ai/sitemap.xml\n')
-(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://open.xeroth.ai{p}</loc></url>' for p in ['/','/naturecam/','/djuma-birds/','/research/']+[f'/naturecam/{slug}/' for slug, _, _, _ in NATURECAM_COMPONENTS]+['/naturecam/landscape/']+[r[0] for r in LANDSCAPE_REPORTS]+[r['path'] for r in RESEARCH])+'</urlset>')
+(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://open.xeroth.ai{p}</loc></url>' for p in ['/','/naturecam/','/djuma-birds/','/research/']+[f'/naturecam/{slug}/' for slug, _, _, _ in NATURECAM_COMPONENTS]+['/naturecam/landscape/']+[r[0] for r in LANDSCAPE_REPORTS]+[r['path'] for r in RESEARCH]+['/research/platonic-views/paper/'])+'</urlset>')

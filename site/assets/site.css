@@ -74,3 +74,10 @@ img.species-photo{object-fit:contain!important;background:var(--pale)}
 .article .stats{margin-bottom:20px}
 .stats+.article{padding-top:20px}
 @media(max-width:800px){.stats.pv-stats{grid-template-columns:1fr}.pv-stats .stat{border-right:0;border-bottom:1px solid var(--line)}.pv-stats .stat:last-child{border-bottom:0}.pv-stats .stat small{font-size:14px}.effect-chart.pv-bars .c-label{font-size:22px}.effect-chart.pv-bars .c-value,.effect-chart.pv-lines .c-value{font-size:20px}.effect-chart.pv-lines .c-note{font-size:19px}.pv-compare{grid-template-columns:1fr}.pv-cols{gap:10px}.pv-step{padding:10px 8px;font-size:15px}.pv-step small{font-size:12px}}
+.paper-title{font-size:clamp(30px,4vw,46px);line-height:1.15}
+.article.paper{max-width:860px}
+.article.paper h3{font-size:22px;margin:40px 0 14px}
+.article.paper p,.article.paper li{font-size:17px}
+.article.paper table{min-width:640px}
+.paper-fig{width:100%;height:auto;display:block}
+.paper-figwrap{overflow-x:auto}
