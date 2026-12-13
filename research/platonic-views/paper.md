@@ -75,7 +75,7 @@ The main models are trained for 19,531 steps on 35,755 training places drawn fro
 
 - **one alteration only**: two dates with zoom only, flip only, or shift only;
 - **fewer outputs**: 16 or 32 instead of 128;
-- **more or fewer places**: 3,973 and 11,918 places (subsets of the held places), 71,661 places and all 144,178 places (each set contains the smaller ones), The two smaller sets are trained for the same 19,531 steps as the held places, which is about 1,259 and 420 passes over them. The two larger sets are trained for 39,144 and 78,757 steps, which like the held places is about 140 passes. The learning rate rises over the first 2% of a model's steps and falls on a cosine to one thousandth, so a model stopped part of the way through a long schedule is not at the same point as a finished short one;
+- **more or fewer places**: 3,973 and 11,918 places (subsets of the held places), 71,661 places and all 144,178 places (each set contains the smaller ones). The two smaller sets are trained for the same 19,531 steps as the held places, which is about 1,259 and 420 passes over them. The two larger sets are trained for 39,144 and 78,757 steps, which like the held places is about 140 passes. The learning rate rises over the first 2% of a model's steps and falls on a cosine to one thousandth, so a model stopped part of the way through a long schedule is not at the same point as a finished short one;
 - **longer training**: three times the steps (58,593) on the held places;
 - **half the pairs from two dates**: each pair is two dates with probability one half, and otherwise one date twice, both altered.
 
