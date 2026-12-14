@@ -1,6 +1,6 @@
 # Good views, scale and a measured gap: how far separately trained radar and camera models agree
 
-13 December 2026
+14 December 2026
 
 Graham Wallington and Jackie Lighten, Xeroth AI Limited
 
@@ -8,9 +8,9 @@ Graham Wallington and Jackie Lighten, Xeroth AI Limited
 
 A recent theorem says that two models trained separately, each on good views of its own kind of data, should reach the same description of the world up to a rotation; that is, differing only in how their internal coordinates are oriented. A second says that a finished model of one kind of data sets a ceiling on how well any model of another kind can be lined up with it. We test the first on two satellite sensors that see the same places, the Sentinel-1 radar and the Sentinel-2 camera, and compare what separate training reaches with what a network trained on matched pairs reaches against the same finished models. ResNet-50 models are trained from scratch, each on one sensor. Matched radar and camera pictures are used only to fit one rotation on 1,000 tuning places, and to train the comparison network. Scoring is on 10,362 test places in regions no model was trained on.
 
-Trained on two dates of each place, with the same spatial alteration, separately trained radar and camera models find the same place in the first ten of 3,454 in 26.4% of cases (95% interval 21.9 to 30.1), against 3.3% when both views come from one date. The gain is 23.0 points (18.2 to 26.9). In the quantity the second theorem is stated in, the mean correlation between the two embeddings along directions fitted on separate tuning places, they reach 0.31. A network shown matched pairs and trained to reproduce one sensor model's embedding from the other sensor's pictures reaches 0.52 against the same target models, and 48.6 to 52.2% retrieval. The difference of 0.21 is an observed difference between two estimated scores. The theorem says the ceiling is at least the network's true score; it does not turn the difference between two estimates into a guaranteed bound. The difference is the same against three independently trained target models of each sensor, and it is 0.25 with all 144,178 places.
+Trained on two dates of each place, with the same spatial alteration, separately trained radar and camera models find the same place in the first ten of 3,454 in 26.4% of cases (95% interval 21.9 to 30.1), against 3.3% when both views come from one date. The gain is 23.0 points (18.2 to 26.9). In the quantity the second theorem is stated in, the mean correlation between the two embeddings along directions fitted on separate tuning places, they reach 0.31. A network shown matched pairs and trained to reproduce one sensor model's embedding from the other sensor's pictures reaches 0.52 against the same target models, and 48.6 to 52.2% retrieval. The difference of 0.21 is an observed difference between two estimated scores. The theorem says the ceiling is at least the network's true score; it does not turn the difference between two estimates into a guaranteed bound. The difference is the same against three independently trained target models of each sensor and in three training runs of the network, and it is 0.25 with all 144,178 places.
 
-The ceiling itself is not measured. From a model's own pictures, where everything is available, the same kind of network reaches 0.92 to 0.95 and not 1. More places raise separate agreement with shrinking gains (6.8%, 17.0%, 26.4%, 30.2% and 32.4% from 3,973 to 144,178 places), but these five figures mix training budgets: the two smallest sets were passed over about 1,259 and 420 times and the three largest 140 times. Three times the training on a fixed set lowers retrieval by 2.9 points while the mean correlation rises from 0.31 to 0.32. The whitened objective and LeJEPA give the same retrieval (a difference of 0.5 points, interval -1.1 to 2.5) but not the same mean correlation (0.35 against 0.31). In a small listed radar world, networks trained with the whitened objective recover the exact solution of each view's own training problem. Pairs of dates improve retrieval between separately trained sensor models, and matched training recovers more agreement. How much agreement the two sensors allow remains unknown.
+The ceiling itself is not measured. From a model's own pictures, where everything is available, the same kind of network reaches 0.92 to 0.95 and not 1. With every set of places passed over about 140 times, separate agreement is 4.0%, 11.4%, 26.4%, 30.2% and 32.4% from 3,973 to 144,178 places: it rises steeply up to 35,755 places and by a few points for each doubling beyond. Three times the training on a fixed set lowers retrieval by 2.9 points while the mean correlation rises from 0.31 to 0.32. The whitened objective and LeJEPA give the same retrieval (a difference of 0.5 points, interval -1.1 to 2.5) but not the same mean correlation (0.35 against 0.31). In a small listed radar world, networks trained with the whitened objective recover the exact solution of each view's own training problem. Pairs of dates improve retrieval between separately trained sensor models, and matched training recovers more agreement. How much agreement the two sensors allow remains unknown.
 
 ## 1. Introduction
 
@@ -75,7 +75,7 @@ The main models are trained for 19,531 steps on 35,755 training places drawn fro
 
 - **one alteration only**: two dates with zoom only, flip only, or shift only;
 - **fewer outputs**: 16 or 32 instead of 128;
-- **more or fewer places**: 3,973 and 11,918 places (subsets of the held places), 71,661 places and all 144,178 places (each set contains the smaller ones). The two smaller sets are trained for the same 19,531 steps as the held places, which is about 1,259 and 420 passes over them. The two larger sets are trained for 39,144 and 78,757 steps, which like the held places is about 140 passes. The learning rate rises over the first 2% of a model's steps and falls on a cosine to one thousandth, so a model stopped part of the way through a long schedule is not at the same point as a finished short one;
+- **more or fewer places**: 3,973 and 11,918 places (subsets of the held places), 71,661 places and all 144,178 places (each set contains the smaller ones). The held places are trained for 19,531 steps, which is about 140 passes over them, and every other set is trained for the same number of passes: 2,170, 6,510, 39,144 and 78,757 steps. The two smaller sets are also trained for the full 19,531 steps, which is about 1,259 and 420 passes over them. The learning rate rises over the first 2% of a model's steps and falls on a cosine to one thousandth, so a model stopped part of the way through a long schedule is not at the same point as a finished short one;
 - **longer training**: three times the steps (58,593) on the held places;
 - **half the pairs from two dates**: each pair is two dates with probability one half, and otherwise one date twice, both altered.
 
@@ -85,7 +85,7 @@ A camera model with a different design, a ViT-S/16 transformer trained with the 
 
 ### 3.4 The measures of agreement
 
-**Retrieval after a rotation.** This is the kind of measure Balestriero and LeCun (October 2026) and DuoJEPA (Gokmen and others, 2026) report, with our own choices of pool and fit. Each model's embeddings are whitened on its tuning pictures. One rotation is fitted between the two models on 1,000 matched tuning places (orthogonal Procrustes). The score depends on that number: section 5.5 gives it for 250 and 4,040. Then each test picture from model a is asked to find the same place's picture from model b among the 3,454 places of its pool, by cosine similarity. The score is the share of places whose right partner is among the first ten. Guessing gives 0.29%. Places that score exactly the same as the right one share the rank between them; no such tie occurred in any satellite retrieval (0 of 15.6 million place lookups in 4,512 retrievals). Unless stated both pictures are of the same date, the score is radar to camera, and the figure is the mean over all pairings of the three radar and three camera runs.
+**Retrieval after a rotation.** This is the kind of measure Balestriero and LeCun (October 2026) and DuoJEPA (Gokmen and others, 2026) report, with our own choices of pool and fit. Each model's embeddings are whitened on its tuning pictures. One rotation is fitted between the two models on 1,000 matched tuning places (orthogonal Procrustes). The score depends on that number: section 5.5 gives it for 250 and 4,040. Then each test picture from model a is asked to find the same place's picture from model b among the 3,454 places of its pool, by cosine similarity. The score is the share of places whose right partner is among the first ten. Guessing gives 0.29%. Places that score exactly the same as the right one share the rank between them; no such tie occurred in any satellite retrieval (0 of 17.0 million place lookups in 4,914 retrievals). Unless stated both pictures are of the same date, the score is radar to camera, and the figure is the mean over all pairings of the three radar and three camera runs.
 
 **The mean correlation, an estimate of the theorem's quantity.** The November theorem is not about retrieval. For embeddings whitened on the whole population, it bounds the best agreement after a rotation, which is the mean of the canonical correlations between the two embeddings. It runs from 0 (unrelated) to 1 (identical up to a rotation). We estimate it as follows: each model is whitened on its tuning places (both dates), the directions are fitted on the 4,040 tuning places, and the correlation along each fixed direction is measured on the test places and averaged over the 128 directions. Fitting on separate places keeps the figure from being flattered. It is an estimate of the theorem's quantity and not the quantity itself: whitening and directions fitted on 4,040 places lose some of the true agreement, and they need not lose the same amount for every model. Two models can retrieve perfectly and still be far from 1, if the directions they share are enough to tell places apart. We call it the mean correlation.
 
@@ -110,6 +110,7 @@ To see how the network's score depends on how it is trained, we trained it in fu
 - both of these, and both at three times the training;
 - the whitened target at three times the training, with altered pictures;
 - runs 2 and 3 of each sensor's finished model as the target, instead of run 1;
+- the network itself trained twice more against run 1, from different random starts;
 - on all 144,178 places, the models trained on all places as the target.
 
 Controls: the same training from the finished model's own sensor, where the whole embedding is available in the picture and a perfect network would score 1; scoring with places wrongly matched; and training on a third of the places and on all 144,178.
@@ -237,31 +238,33 @@ The network's score is still rising at 144,178 places. Against these fixed targe
 
 **All places, identical targets.** The models trained on all 144,178 places were also used as targets. Against run 1 of the all-places camera model, the separately trained all-places radar models reach 32.7% (canonical correlation 0.37) and a matched-pair network trained on all places reaches 59.4% (0.63). Against run 1 of the all-places radar model, the separately trained camera models reach 31.5% (0.37) and the network 61.4% (0.62). The intervals on the network's figures are 50.6 to 65.3 and 54.9 to 66.0. It leads the separately trained models by 26.7 points (21.6 to 30.3) and 29.9 points (25.9 to 33.3), and by 0.25 in canonical correlation. On 35,755 places the lead was 0.21. Four times the places raised the matched-pair network by more than they raised separate training, so the difference did not narrow. The targets differ between the two sizes. Among the 100 nearest places the all-places network finds the right place first in 48.2% and 50.9% of cases.
 
-**One run per network.** Each network is one training run. The intervals resample test regions and the available separately trained runs with each fitted target and network held fixed, so they do not include what retraining the network would change.
+**Repeat runs of the network.** The network on 35,755 places was trained twice more from different random starts against the same two targets. Against the camera target the three runs score 48.6%, 49.7% and 49.8%, with mean correlations of 0.515, 0.514 and 0.513. Against the radar target they score 52.2%, 51.6% and 51.0%, with 0.517, 0.519 and 0.514. Resampling the network's runs along with the separately trained runs and the test regions, the network leads by 23.2 points against the camera target (18.4 to 26.9) and 25.3 against the radar target (21.5 to 28.6). Every other network in this paper is one training run, and its interval holds the network fixed.
 
 **Across dates.** With the target taken from the other date of the pair, the network reaches 46.3% and 46.7% on 35,755 places (canonical correlation 0.50 and 0.49) and 53.3% and 56.1% on all places. The separately trained models reach 24.2% and 25.2% against the same targets. From the target's own sensor the other date's embedding is found at 74.9% and 74.0%, with a canonical correlation of 0.76 and 0.71 and a share of 0.58 and 0.47. A model's embedding of a place on one date is therefore only partly recoverable from a picture of another date by this kind of network. How much of the rest is specific to the date and how much is the network's shortfall is not separated.
 
 ### 5.3 More places and more training
 
+The five sizes, each passed over about 140 times:
+
+| Training places | Runs per sensor | Steps | Passes over the places | Top-10 | Mean correlation |
+| --- | --- | --- | --- | --- | --- |
+| 3,973 | 3 | 2,170 | 140 | 4.0% (3.2 to 4.8) | 0.10 |
+| 11,918 | 3 | 6,510 | 140 | 11.4% (9.5 to 13.1) | 0.19 |
+| 35,755 | 3 | 19,531 | 140 | 26.4% (21.9 to 30.1) | 0.31 |
+| 71,661 | 2 | 39,144 | 140 | 30.2% (25.7 to 33.8) | 0.35 |
+| 144,178 | 2 | 78,757 | 140 | 32.4% (28.0 to 35.9) | 0.37 |
+
+The gains between sizes are 7.4 points (5.9 to 8.8), 15.0 (12.0 to 17.6), 3.9 (2.3 to 5.3) and 2.1 (1.0 to 3.4). The three pools give 33.1%, 32.1% and 31.8% for the all-places models.
+
+**The two smaller sets trained longer.** Trained for 19,531 steps, which is about 1,259 and 420 passes, the two smaller sets end higher: 6.8% (5.7 to 8.1) with a mean correlation of 0.15, and 17.0% (14.1 to 19.5) with 0.25. These are the runs drawn in Figure 1.
+
 <!-- chart -->
-
-The five sizes at the end of their training. The two smallest were passed over far more often than the three largest, so the column of final scores is not a curve at constant exposure:
-
-| Training places | Runs per sensor | Steps | Passes over the places | Top-10 at 19,531 steps | Top-10 at the end | Mean correlation at the end |
-| --- | --- | --- | --- | --- | --- | --- |
-| 3,973 | 3 | 19,531 | 1,259 | 6.8% | 6.8% (5.7 to 8.1) | 0.15 |
-| 11,918 | 3 | 19,531 | 420 | 17.0% | 17.0% (14.1 to 19.5) | 0.25 |
-| 35,755 | 3 | 19,531 | 140 | 26.4% | 26.4% (21.9 to 30.1) | 0.31 |
-| 71,661 | 2 | 39,144 | 140 | 28.4% | 30.2% (25.7 to 33.8) | 0.35 |
-| 144,178 | 2 | 78,757 | 140 | 27.2% | 32.4% (28.0 to 35.9) | 0.37 |
-
-The gains between sizes at the end of training are 10.2 points (8.0 to 12.0), 9.4 (7.3 to 11.4), 3.9 (2.3 to 5.3) and 2.1 (1.0 to 3.4). The three pools give 33.1%, 32.1% and 31.8% for the all-places models.
 
 Two runs of one sensor agree at 97.6 to 99.1% at the two largest sizes (canonical correlation 0.90).
 
-**At equal steps.** At 19,531 steps the first three sizes rise steeply with places (6.8%, 17.0%, 26.4%). Beyond 35,755 places, 71,661 places are 2.0 points ahead (0.7 to 3.4) and 144,178 places are 0.8 ahead, which is not resolved (-1.0 to 2.6). At about 58,600 steps, 144,178 places are 8.6 points ahead of 35,755 (7.0 to 10.1). Equal steps is an incomplete control: at step 19,531 the 35,755-place model has finished its learning-rate schedule and the all-places model is a quarter of the way through its own. The model with three times the training scores 24.8% at step 19,531 on the same 35,755 places, against 26.4% for the finished standard model.
+**At equal steps.** At 19,531 steps the first three sizes rise steeply with places (6.8%, 17.0%, 26.4%). Beyond 35,755 places, 71,661 places score 28.4% and 144,178 places 27.2%: 71,661 places are 2.0 points ahead (0.7 to 3.4) and 144,178 places are 0.8 ahead, which is not resolved (-1.0 to 2.6). At about 58,600 steps, 144,178 places are 8.6 points ahead of 35,755 (7.0 to 10.1). Equal steps is an incomplete control: at step 19,531 the 35,755-place model has finished its learning-rate schedule and the all-places model is a quarter of the way through its own. The model with three times the training scores 24.8% at step 19,531 on the same 35,755 places, against 26.4% for the finished standard model.
 
-**Three times the training lowers retrieval and raises the mean correlation.** Trained three times as long on 35,755 places, retrieval peaks at 26.6% after 182 passes over the places and ends at 23.4%, 2.9 points below the standard training (interval 1.2 to 4.9). The mean correlation rises from 0.309 to 0.324, the number of shared directions is unchanged (34.8 against 34.7), and two runs of one sensor rise to 97.4% (camera) and 98.6% (radar). The two measures move in opposite directions, so these runs do not show that the models stop learning what the sensors share. At the two smaller sizes agreement also peaks and falls back: 8.3% after 252 passes over 3,973 places, 18.0% after 210 passes over 11,918. At 144,178 places agreement stops rising after about 110 passes and holds at 32.0 to 32.5% to the end.
+**Three times the training lowers retrieval and raises the mean correlation.** Trained three times as long on 35,755 places, retrieval peaks at 26.6% after 182 passes over the places and ends at 23.4%, 2.9 points below the standard training (interval 1.2 to 4.9). The mean correlation rises from 0.309 to 0.324, the number of shared directions is unchanged (34.8 against 34.7), and two runs of one sensor rise to 97.4% (camera) and 98.6% (radar). The two measures move in opposite directions, so these runs do not show that the models stop learning what the sensors share. In the long runs of the two smaller sets agreement also peaks and falls back: 8.3% after 252 passes over 3,973 places, 18.0% after 210 passes over 11,918. At 144,178 places agreement stops rising after about 110 passes and holds at 32.0 to 32.5% to the end.
 
 These runs do not separate the number of distinct places, the number of training steps and the size of the network from each other fully, and they do not show where agreement would level off with still more places. They are not a measurement of an upper limit, and they do not establish how agreement scales with places.
 
@@ -324,6 +327,22 @@ On 35,755 places, fitting the rotation on 4,040 places and not 1,000 adds 6.3 po
 
 These intervals describe the fitted scores on resampled regions. They do not include what refitting the directions or retraining a model would change, and they do not address how far each estimate falls below the theorem's quantity.
 
+**Places the study had not used.** The dataset has a validation split of its own, 2,176 places, which no part of this study used. Of these, 283 are at least 25 km from every place in a training region, and 276 of those have two usable dates. They were scored once, after everything above, with the whitening and the rotation fitted on the tuning places as before. A pool of 276 places is far easier than one of 3,454 (guessing gives 3.6%), so each figure is set beside the same measure on 200 random draws of 276 of the test places:
+
+| Top-10 among 276 places | The 276 unused places | Draws of 276 test places (95% range) |
+| --- | --- | --- |
+| Bad views, radar to camera | 20.8% | 19.4% (15.7 to 23.4) |
+| Good views, radar to camera | 66.4% | 64.8% (60.7 to 69.0) |
+| Good views less bad views | 45.7 | 45.4 (40.3 to 50.8) |
+| Separate, camera target | 66.4% | 65.1% (60.3 to 69.9) |
+| Network, camera target | 86.2% | 80.8% (76.1 to 85.5) |
+| Network less separate, camera target | 19.8 | 15.8 (11.4 to 20.3) |
+| Network less separate, radar target | 17.4 | 15.9 (10.9 to 21.0) |
+| All places: network less separate, camera target | 9.8 | 14.6 (10.3 to 19.0) |
+| All places: network less separate, radar target | 9.4 | 14.5 (10.3 to 19.0) |
+
+The mean correlation on the unused places is 0.31 for good views and 0.51 for the network against the camera target. The gain from good views and the network's lead on 35,755 places are the same on places the study had not used. With all places the network's lead is smaller on the unused places and just below the range of the draws; resampling the regions of the unused places gives 4.9 to 15.3 and 3.9 to 16.0, and 276 places do not settle whether that differs. These are unused places, not new regions: 239 of the 276 lie in the 5-degree blocks that hold the tuning and test places, and 121 are within 25 km of a tuning place.
+
 **Days between the radar and camera pictures.** For the date scored, the radar and camera pictures of a test place were taken a median of 3.7 days apart, more than one day apart for 82% of places, and at most 14.8 days.
 
 ## 6. Discussion
@@ -340,7 +359,7 @@ Pairs of dates improve retrieval between a radar model and a camera model traine
 
 **Objective and training length.** LeJEPA and the whitened objective give the same retrieval and different mean correlations (0.31 and 0.35). Three times the training lowers retrieval and raises the mean correlation. Retrieval rewards putting one place ahead of its competitors; the mean correlation rewards agreement along all 128 directions. Conclusions drawn from one do not carry to the other, and neither result tells us what the models have or have not learned.
 
-**Places.** More places raise the final scores, with shrinking gains, but the five sizes were not trained at constant exposure, and the equal-steps comparison is confounded with the learning-rate schedule. These runs do not establish how agreement scales with places or why.
+**Places.** With every set passed over about 140 times, agreement rises steeply up to 35,755 places (4.0%, 11.4%, 26.4%) and by 3.9 and 2.1 points for each doubling beyond. Constant passes means the number of steps grows with the places, and the equal-steps comparison is confounded with the learning-rate schedule. These runs do not establish how agreement scales with places or why.
 
 **Unaltered dates act early.** After one tenth of training, two dates with no spatial change give more retrieval than two dates with it (11.7% against 4.6% with LeJEPA). By the end the order reverses (14.0% against 26.4%).
 
@@ -348,20 +367,20 @@ Pairs of dates improve retrieval between a radar model and a camera model traine
 
 ## 7. Limits
 
-- The study is exploratory. The same test places scored every model, every saved point in training and every variant; no further untouched set of places was held back. The mean correlation, the search among nearby places and the intervals were added on 13 December, after the first results.
+- The study is exploratory. The same test places scored every model, every saved point in training and every variant; the only places held back from all of that are the 276 of section 5.5, scored once at the end. The mean correlation, the search among nearby places and the intervals were added on 13 December, after the first results.
 - One dataset, one pair of sensors, and one network family for the main models (ResNet-50 with 128 outputs, 256 places a step, the same learning rate and LeJEPA weight at every size). No setting was tuned for a size or a sensor.
 - Scoring uses matched pairs: 1,000 tuning places for the rotation and 4,040 for the correlation directions. The scores depend on those numbers (section 5.5).
 - The mean correlation is an estimate of the theorem's quantity. Differences between two estimates are not bounds.
-- Each matched-pair network is one training run of one design. Their consistency is shown across three target models, not across repeated runs against one target. The comparison with separate training changes several things besides the use of matched pairs.
+- The matched-pair network on 35,755 places was trained three times against one target of each sensor; every other network is one training run. All are one design. The comparison with separate training changes several things besides the use of matched pairs.
 - The test places fall in 48 blocks of 5 degrees of very unequal size, so the intervals on levels are wide and the size of a gain depends on how regions are weighted (section 5.5). Intervals resample blocks and training runs; with two or three runs per sensor the run-to-run part is coarse.
-- The two largest sizes have two runs per sensor. The five sizes were not trained for the same number of passes, and places, steps, the learning-rate schedule and network size are not varied independently.
+- The two largest sizes have two runs per sensor. With the passes held constant the steps grow with the places, so places, steps, the learning-rate schedule and network size are not varied independently.
 - Top-10 retrieval among 3,454 places depends on the pool size. Every comparison here uses the same pools.
 - Test places lie in separate regions but come from the same archive and the same seasonal sampling as the training places.
 - The listed world is small and free of noise, and neither of its views determines the state. It tests the training and measuring methods, not radar, and not the two-sensor theorem.
 
 ## 8. Data and code
 
-The models were trained and scored with the code in the repository OpenXeroth/platonic-views: the listed world in `stage0/world.py`, training in `src/platonic_views/sat.py` and `stage1.py`, the cloud jobs in `gcp/`, scoring in `analysis/stage1_score.py`. The models were trained at commit `dfcbb37` or earlier; the score file was written at commit `1ba384e`, which adds the checks of section 5.5 and changes no number reported before it. Every number in sections 4 and 5 is in the repository OpenXeroth/platonic-views-results: the listed world in `stage0/`, the satellite scores in `stage1/score/20261213T194852/` (`stage1_score.json` and its log), and `README.md` there has the table that maps each section of this paper to its file. The trained weights are in the Hugging Face repository Xeroth/platonic-views-encoders and the embeddings, evaluation places and score files in Xeroth/platonic-views-evaluation, both under `2026-12/`. The repositories are private at the time of writing. The satellite data is SSL4EO-S12 v1.1 (Blumenstiel and others, 2025).
+Everything this paper uses is in the repository OpenXeroth/platonic-views-paper. The code: the listed world in `stage0/world.py`, training in `src/platonic_views/sat.py` and `stage1.py`, the cloud jobs in `gcp/`, scoring in `analysis/stage1_score.py`, and the scoring of the unused places in `analysis/stage1_fresh.py`. The numbers: the listed world in `results/stage0/`, the satellite scores in `results/stage1/score/20261214T000219/` (`stage1_score.json` and its log), and the unused places in `results/stage1/fresh/20261213T214901/`. `results/README.md` has the table that maps each section of this paper to its file. The trained weights are in the Hugging Face repository Xeroth/platonic-views-encoders and the embeddings, evaluation places and score files in Xeroth/platonic-views-evaluation, both under `2026-12/`. The repositories are private at the time of writing. The satellite data is SSL4EO-S12 v1.1 (Blumenstiel and others, 2025).
 
 ## References
 
