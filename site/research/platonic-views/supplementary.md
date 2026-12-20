@@ -55,7 +55,7 @@ Supplementary Tables 1 to 5 list every setting of the study with the file of the
 | Usable date | The cloud mask supplied with the collection marks no pixel of the camera picture as missing, over the whole 264 by 264 picture, and the radar picture was taken within 15 days of the camera picture (store.py: enrich, MAX_GAP_DAYS). For training on two dates, both pictures of the later date must be at least 45 days after both pictures of the earlier date (pairs.py: MIN_SEPARATION); every pair of usable dates of every training, tuning and test place meets this, the closest being 59.7 days apart | store.py |
 | Training sets | 3,973 and 11,918 places (a ninth and a third of 35,755, each inside the next), 35,755 (the first 118 files), 71,661 (the first 237 files), and 144,178 (all 477 files) | stage1.py: SMALL, HELD_TRAINING, models |
 | Tuning places | 4,040 places, the first in a fixed random order of the 12,383 places with two usable dates in the tuning blocks of the 359 files not used before. The number 4,040 is that of the tuning places with two usable dates in the first 118 files | stage1.py: TUNE |
-| Test places | 10,362 places in three pools of 3,454, the first in a fixed random order of the 10,536 places with two usable dates in the test blocks of those 359 files. The pool size is the number of test places with two usable dates in the first 118 files; with it the score expected from guessing is 0.29% in every retrieval | stage1.py: POOL |
+| Test places | 10,362 places in three pools of 3,454, the first in a fixed random order of the 10,536 places with two usable dates in the test blocks of those 359 files. The pool size is the number of test places with two usable dates in the first 118 files; with it the score expected by chance is 0.29% in every retrieval | stage1.py: POOL |
 | Dates scored | For each tuning and test place, its two usable dates furthest apart. "Same date" uses the first for both models; "other date" uses the first for one and the second for the other | sat.py: evaluation; stage1.py: retrieval |
 
 **Supplementary Table 1. Settings: data.**
@@ -716,7 +716,7 @@ Supplementary Table 23 describes the test places and the scoring. Supplementary 
 | Separately trained radar models against the camera anchor | 57.6% |
 | Network against the camera anchor | 68.8% |
 
-**Supplementary Table 27. Retrieval among ten candidates that all lie within 25 km.** Each place with its nine nearest test places, for the 2,743 places in 21 blocks whose nine nearest all lie within 25 km. Guessing gives 10%.
+**Supplementary Table 27. Retrieval among ten candidates that all lie within 25 km.** Each place with its nine nearest test places, for the 2,743 places in 21 blocks whose nine nearest all lie within 25 km. The score expected by chance is 10%.
 
 ### 11. Places that had played no part in the study
 
@@ -737,7 +737,7 @@ The fifth check of the main paper (section 2.7) scored the trained models once o
 | Places within 25 km of a tuning place | 121 |
 | Places within 25 km of a test place | 111 |
 | Places more than 100 km from every tuning and test place | 25 |
-| Top-10 retrieval expected from guessing among these places | 3.6% |
+| Top-10 retrieval expected by chance among these places | 3.6% |
 
 **Supplementary Table 28. The unused places.**
 
@@ -769,7 +769,7 @@ The fifth check of the main paper (section 2.7) scored the trained models once o
 
 ### 12. The toy world in full
 
-The figures of this section are those of the result files of the toy world, which were computed on a graphics processor. The computations at 6,000 steps for the convolutional design with 16 outputs were repeated on a CPU: the rows for 6,000 steps of Supplementary Table 35 and the rows for the two anchors of 6,000 steps of Supplementary Table 34. For the whitened objective the repeat reproduced every figure to within 0.003 and 0.3 points of retrieval. For the LeJEPA objective it gave different digits: 0.572 and 0.583 for the left model against the exact solution (0.563 and 0.593 in the result files); 73.8% and 0.646 between two runs of the left model (78.3% and 0.666); 44.4% and 0.520 between the left and right models (38.0% and 0.498); an exact ceiling of 0.963 in canonical correlation and 0.930 in share for the right-view anchor (0.966 and 0.935); and, for the six matched-pair networks against that anchor, canonical correlations of 0.879 to 0.923, shares of 0.778 to 0.851 and retrieval of 98.6% to 99.8% (0.884 to 0.930, 0.786 to 0.864 and 99.4% to 100.0%). All twelve networks of the repeat fell below their exact ceilings in canonical correlation and in share. The LeJEPA objective draws random directions at every step, and the library used for training (PyTorch) draws different random numbers on a CPU and on a graphics processor from the same seed, so the two computations used different directions; the whitened objective draws none. The other computations of this section were not repeated on the CPU.
+The figures of this section are those of the result files of the toy world, which were computed on a graphics processor. The computations at 6,000 steps for the convolutional design with 16 outputs were repeated on a CPU: the rows for 6,000 steps of Supplementary Table 35 and the rows for the two anchors of 6,000 steps of Supplementary Table 34. For the whitened objective the repeat reproduced every figure to within 0.0005 and 0.3 points of retrieval. For the LeJEPA objective it gave different digits: 0.572 and 0.583 for the left model against the exact solution (0.563 and 0.593 in the result files); 73.8% and 0.646 between two runs of the left model (78.3% and 0.666); 44.4% and 0.520 between the left and right models (38.0% and 0.498); an exact ceiling of 0.963 in canonical correlation and 0.930 in share for the right-view anchor (0.966 and 0.935); and, for the six matched-pair networks against that anchor, canonical correlations of 0.879 to 0.923, shares of 0.778 to 0.851 and retrieval of 98.6% to 99.8% (0.884 to 0.930, 0.786 to 0.864 and 99.4% to 100.0%). All twelve networks of the repeat fell below their exact ceilings in canonical correlation and in share. The LeJEPA objective draws random directions at every step, and the library used for training (PyTorch) draws different random numbers on a CPU and on a graphics processor from the same seed, so the two computations used different directions; the whitened objective draws none. The other computations of this section were not repeated on the CPU.
 
 Supplementary Table 31 gives the correlations between the two views of a training pair along the best directions of the exact solution, in order. A model with k outputs takes the k best directions after the constant one. The solution is unique where the correlation drops between the k-th direction and the next, which happens after 9 and after 16 directions, and is not unique inside a group of equal values. Each view has 2,584 distinct pictures for the 6,561 states.
 
