@@ -186,7 +186,7 @@ def read_article(folder):
 
 # Papers have hand-written guide pages above. Articles are every folder in research/articles/.
 PAPERS = [
-    {'path': '/research/platonic-views/', 'kind': 'Research · draft paper, to be posted on arXiv', 'date': '2026-12-13',
+    {'path': '/research/platonic-views/', 'kind': 'Research · draft paper, to be posted on arXiv', 'date': '2026-12-20',
      'title': 'Platonic Views: do separate AI models learn the same picture of the world?',
      'summary': 'The Platonic Representation Hypothesis, world models and why they differ from chatbots, the recent theorem, and our own measurements: a radar model and a camera model trained apart find the same place eight times as often when each learned from two dates of a place, and a network trained on matched pairs scores about twice as high against the same finished models. With the full draft of the paper.'},
     {'path': '/research/acoustic-re-id-research/', 'kind': 'Paper · bioRxiv preprint, not peer reviewed', 'date': '2026-10-09',
@@ -252,6 +252,8 @@ def markdown_html(md, chart=None):
         lines = block.split('\n')
         if block == '<!-- chart -->':
             html.append(chart_svg(chart))
+        elif m := re.fullmatch(r'!\[([^\]]*)\]\(([^)\s]+)\)', block):
+            html.append(f'<figure class="chart-figure"><img src="{escape(m.group(2))}" alt="{escape(m.group(1))}" loading="lazy"></figure>')
         elif block.startswith('### '):
             text = block[4:].strip()
             html.append(f'<h3 id="{slug(text)}">{inline(text)}</h3>')
@@ -289,24 +291,31 @@ page('/research/', 'Research', 'Xeroth’s AI research papers and articles, with
 PV = Path(__file__).resolve().parents[1] / 'research' / 'platonic-views'
 
 
-def paper_page():
-    """research/platonic-views/paper.md: '# Title', the date, the authors, then the paper. The figure is figure.html."""
-    text = (PV / 'paper.md').read_text()
+def paper_page(name, path, kind, description, links):
+    """research/platonic-views/<name>.md: '# Title', the date line, the authors, then the text. Figures are
+    ![Figure N](figures/...) and are served from /research/platonic-views/figures/. The page also serves the
+    Markdown beside it, whose figure paths resolve to the same files."""
+    text = (PV / f'{name}.md').read_text()
     title, day, authors, body = text.split('\n\n', 3)
     title = title.removeprefix('# ')
-    before, after = body.split('<!-- chart -->')
-    page('/research/platonic-views/paper/', title, 'The full text of the Platonic Views paper: methods, every result with its interval, limits, and where the code and result files are.',
-         f'<div class="subhero"><div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/research/">Research</a> / <a href="/research/platonic-views/">Platonic Views</a> / Paper</div>'
-         f'<div class="eyebrow">Paper · draft</div><h1 class="paper-title">{escape(title)}</h1>'
+    body = body.replace('](figures/', '](/research/platonic-views/figures/')
+    page(path, title, description,
+         f'<div class="subhero"><div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/research/">Research</a> / <a href="/research/platonic-views/">Platonic Views</a> / {kind}</div>'
+         f'<div class="eyebrow">{kind} · draft</div><h1 class="paper-title">{escape(title)}</h1>'
          f'<p class="fine">{escape(authors)} · {escape(day)}</p>'
-         f'<div class="notice">This is the authors’ draft. It has not been posted on arXiv and has not been peer reviewed. '
-         f'<a href="/research/platonic-views/">Read the plain-English guide</a> or <a href="/research/platonic-views/paper.md">download the text as Markdown</a>.</div></div>'
-         f'<article class="article paper">{markdown_html(before)}{(PV / "figure.html").read_text()}{markdown_html(after)}</article>', 'Research')
-    out = ROOT / 'research' / 'platonic-views' / 'paper.md'
-    out.write_text(text.replace('<!-- chart -->', '(Figure: agreement against the number of training places. The values are in the table below.)'))
+         f'<div class="notice">This is the authors’ draft. It has not been posted on arXiv and has not been peer reviewed. {links}</div></div>'
+         f'<article class="article paper">{markdown_html(body)}</article>', 'Research')
+    (ROOT / 'research' / 'platonic-views' / f'{name}.md').write_text(text)
 
 
-paper_page()
+paper_page('paper', '/research/platonic-views/paper/', 'Paper',
+           'The full text of the Platonic Views paper: methods, every result with its interval, and where the code and result files are.',
+           '<a href="/research/platonic-views/">Read the plain-English guide</a>, the <a href="/research/platonic-views/supplementary/">Supplementary Information</a>, '
+           'or download the paper as <a href="/research/platonic-views/paper.pdf">PDF</a> or <a href="/research/platonic-views/paper.md">Markdown</a>.')
+paper_page('supplementary', '/research/platonic-views/supplementary/', 'Supplementary Information',
+           'The Supplementary Information of the Platonic Views paper: every setting, every model trained and scored, and the further checks.',
+           '<a href="/research/platonic-views/paper/">Read the paper</a>, or download the Supplementary Information as '
+           '<a href="/research/platonic-views/supplementary.pdf">PDF</a> or <a href="/research/platonic-views/supplementary.md">Markdown</a>.')
 
 for r in RESEARCH:
     if r['kind'] != 'Article':
@@ -318,4 +327,4 @@ for r in RESEARCH:
          f'<article class="article">{markdown_html(r["body"], r["chart"])}</article>', 'Research')
 (ROOT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found · OpenXeroth</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap subhero"><h1>Off the trail.</h1><p>We could not find that page.</p><a class="button" href="/">Return to OpenXeroth</a></main></html>')
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://open.xeroth.ai/sitemap.xml\n')
-(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://open.xeroth.ai{p}</loc></url>' for p in ['/','/naturecam/','/djuma-birds/','/research/']+[f'/naturecam/{slug}/' for slug, _, _, _ in NATURECAM_COMPONENTS]+['/naturecam/landscape/']+[r[0] for r in LANDSCAPE_REPORTS]+[r['path'] for r in RESEARCH]+['/research/platonic-views/paper/'])+'</urlset>')
+(ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://open.xeroth.ai{p}</loc></url>' for p in ['/','/naturecam/','/djuma-birds/','/research/']+[f'/naturecam/{slug}/' for slug, _, _, _ in NATURECAM_COMPONENTS]+['/naturecam/landscape/']+[r[0] for r in LANDSCAPE_REPORTS]+[r['path'] for r in RESEARCH]+['/research/platonic-views/paper/', '/research/platonic-views/supplementary/'])+'</urlset>')
