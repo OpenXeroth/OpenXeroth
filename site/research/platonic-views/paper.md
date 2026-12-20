@@ -312,6 +312,10 @@ The Supplementary Information accompanies this paper. It gives the settings of e
 
 Graham Wallington conceived the study, designed and performed the analysis. Both authors wrote and agreed on the final paper.
 
+## Use of AI tools
+
+The code and the analyses were written, and the text was drafted, with the AI assistant Claude (Anthropic), under the direction of the authors. Drafts were also reviewed with Claude and with Codex (OpenAI). The authors are responsible for the content of the paper.
+
 ## References
 
 Ayush, K., Uzkent, B., Meng, C., Tanmay, K., Burke, M., Lobell, D. and Ermon, S. (2021). Geography-aware self-supervised learning. Proceedings of the IEEE/CVF International Conference on Computer Vision, 10181 to 10190. [arXiv:2011.09980](https://arxiv.org/abs/2011.09980)
