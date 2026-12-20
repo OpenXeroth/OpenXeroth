@@ -340,7 +340,7 @@ Duraphe, K., Kannappan, A., Chan, D. L., Famutimi, O., Ejjagiri, Y. S., Smith, M
 
 Gokmen, M. S., Klusty, M. A., Damron, E. W., Leach, C. N., Armstrong, S. E. and Bumgardner, V. K. C. (2026). DuoJEPA: cross-modal translation between unaligned self-supervised embedding spaces. [arXiv:2611.15968](https://arxiv.org/abs/2611.15968)
 
-Gröger, F., Wen, S. and Brbić, M. (2026). Revisiting the Platonic Representation Hypothesis: an Aristotelian view. International Conference on Machine Learning. arXiv:2602.14486
+Gröger, F., Wen, S. and Brbić, M. (2026). Revisiting the Platonic Representation Hypothesis: an Aristotelian view. International Conference on Machine Learning. [arXiv:2602.14486](https://arxiv.org/abs/2602.14486)
 
 He, K., Zhang, X., Ren, S. and Sun, J. (2016). Deep residual learning for image recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, 770 to 778. [arXiv:1512.03385](https://arxiv.org/abs/1512.03385)
 
