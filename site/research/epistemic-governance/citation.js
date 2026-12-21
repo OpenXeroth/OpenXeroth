@@ -1,6 +1,6 @@
-const button = document.getElementById('tarzan-copy');
-const citation = document.getElementById('tarzan-bibtex');
-const status = document.getElementById('tarzan-citation-status');
+const button = document.getElementById('governance-copy');
+const citation = document.getElementById('governance-bibtex');
+const status = document.getElementById('governance-citation-status');
 button.hidden = false;
 button.addEventListener('click', async () => {
   try {
