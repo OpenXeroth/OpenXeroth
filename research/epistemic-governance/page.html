@@ -2,14 +2,64 @@
   <div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/research/">Research</a> / Epistemic governance</div>
   <div class="eg-hero">
     <header>
-      <div class="eyebrow">Separating exploration from reliance</div>
-      <h1 id="eg-title">What can AI learn<br> from a <em>tracker?</em></h1>
-      <p class="lead">The last paw print is clear. Then the trail disappears. You have time to search one patch of ground. Where do you look?</p>
-      <p>A tracker can have a good reason to walk towards the trees while still being unsure where the lion went. As we develop AI that can reason about science, we think it should learn this skill from human trackers. <strong>An idea can be good enough to guide the next experiment long before it is good enough to replace one.</strong></p>
-      <p class="eg-meta">Graham Wallington and Jackie Lighten · Xeroth AI Limited<br><time datetime="2026-12-21">21 December 2026</time> · Author draft · Not peer reviewed</p>
-      <div class="actions"><a class="button" href="main.pdf">Read the draft PDF ↗</a><a class="button secondary" href="https://github.com/OpenXeroth/epistemic-governance">Code &amp; data ↗</a><a class="link" href="#citation">Cite ↓</a></div>
+      <div class="eyebrow">OpenXeroth research · Epistemic governance</div>
+      <h1 id="eg-title">Separating Exploration <em>from Reliance</em></h1>
+      <p class="lead">What the evolution of human scientific reasoning can teach AI about choosing the next experiment and knowing when a model can replace a measurement.</p>
+      <p class="eg-meta">Graham Wallington and Jackie Lighten<br>Xeroth AI Limited · Bath, UK · <time datetime="2026-12-21">21 December 2026</time><br>Author draft · Not peer reviewed</p>
+      <div class="actions"><a class="button" href="main.pdf">Read the paper ↗</a><a class="button secondary" href="https://github.com/OpenXeroth/epistemic-governance">Code &amp; data ↗</a><a class="link" href="#citation">Cite ↓</a></div>
     </header>
-    <figure class="eg-trail">
+    <aside class="eg-thesis" aria-labelledby="eg-pitch">
+      <div class="eg-label">What we propose</div>
+      <h2 id="eg-pitch">An idea can be worth testing long before it is worth trusting.</h2>
+      <p>Two models fit the evidence but disagree about the answer. The very disagreement that stops an AI from trusting a prediction can tell it where to look next. Sometimes the models can even prove why no available test could settle the question.</p>
+      <p><strong>We held the standard of evidence fixed</strong> so we could measure the benefit of choosing a better experiment without rewarding a greater willingness to guess.</p>
+      <a href="#contribution">What is new in our approach? ↓</a>
+    </aside>
+  </div>
+  <div class="eg-grid">
+    <nav class="eg-nav" aria-label="Guide sections">
+      <span class="eg-label">In this paper</span>
+      <a href="#question">The research question</a>
+      <a href="#tracking">Kalahari tracking</a>
+      <a href="#explore">1 · Tentative ideas</a>
+      <a href="#rely">2 · Misleading checks</a>
+      <a href="#boundaries">3 · When to rely</a>
+      <a href="#choose">4 · Where to look</a>
+      <a href="#contribution">What is new</a>
+      <a href="#limits">What failed</a>
+      <a href="#sources">Sources &amp; evidence</a>
+      <a href="#citation">Paper &amp; citation</a>
+    </nav>
+    <div class="eg-story">
+      <section id="question">
+        <div class="eg-label">The research question</div>
+        <h2>What has the machine actually learnt?</h2>
+        <p>An AI can fit an equation to every measurement a scientist has made. Tomorrow the scientist wants to use the equation at a temperature the team has never tested. Can they safely skip that experiment? If two equations fit the existing data but predict different results, which observation would settle the disagreement?</p>
+        <p>We faced a version of this problem in our <a href="/research/acoustic-re-id-research/">research on bird calls</a>. In a test on chiffchaffs recorded within a year, a computer picked the right bird label 76.5% of the time from calls. When we gave it the background alone, it still scored 73.7%. A high score alone could never tell us whether the computer recognised a voice.</p>
+        <p>In this paper we ask whether a system can learn to make that distinction for itself. We call the rules for doing so <strong>epistemic governance</strong>. They separate three decisions that a single accuracy score cannot make.</p>
+        <ol class="eg-logic">
+          <li><b>Explore</b><span>May I build on an idea I am still unsure about?</span></li>
+          <li><b>Rely</b><span>Is this particular prediction good enough to replace a measurement?</span></li>
+          <li><b>Investigate</b><span>Which experiment could change my answer, and can I perform it?</span></li>
+        </ol>
+        <p><strong>Our central test was to change how the AI chose its experiments while holding the standard of evidence fixed.</strong> That let us distinguish a system that learns sooner from one that simply accepts more risk. In simulations with a powerful distraction, targeting the answer saved an average of <a href="#choose">3.24 experiments</a> compared with looking for the greatest variation. In other cases both targeted methods could <a href="#hidden">prove why further measurements would not help</a>. The broader test we set ourselves <a href="#limits">failed</a>. <a class="eg-cite" href="main.pdf#page=15">Results, Table 7 ↗</a></p>
+      </section>
+      <section id="tracking">
+        <div class="eg-label">The evolution of scientific reasoning</div>
+        <h2>What Kalahari tracking teaches us about AI science</h2>
+        <p>In <cite>The Art of Tracking</cite> (1990), Louis Liebenberg proposed that one of the pressures that helped humans develop scientific reasoning was the need to follow an animal they could no longer see. He describes <a href="https://cybertracker.org/downloads/tracking/Liebenberg-2013-The-Origin-of-Science.pdf#page=110">three ways of tracking</a>.</p>
+        <dl class="eg-modes">
+          <div><dt>Simple tracking</dt><dd>Follow a sequence of clear prints while the ground records each step.</dd></div>
+          <div><dt>Systematic tracking</dt><dd>Piece together faint marks, disturbed stones and bent grass using experience of how animals move.</dd></div>
+          <div><dt>Speculative tracking</dt><dd>Imagine where the animal might have gone. Predict where a sign should be, go there and revise the story if the evidence goes against it.</dd></div>
+        </dl>
+        <p>That third step changes the nature of the task. The tracker imagines an event that took place out of sight, works out what signs it should have left and goes looking for them. A good idea can save a long search. An attachment to the wrong idea can lose the trail.</p>
+        <h3>The tracker who drove ahead</h3>
+        <p>In the Kalahari, ranger and master tracker <a href="https://cybertracker.org/track/master-trackers/">Karel Kleinman</a> showed Louis Liebenberg the prints of a male lion on a dune. The lion had got up, trotted uphill, paused and moved off again. Kleinman thought it had heard a lioness.</p>
+        <p>He got into his vehicle, drove around the dunes and picked up the trail where he expected it to be. Further on, he found signs that the lion had met two others, a male and a female. <a class="eg-cite" href="https://cybertracker.org/downloads/tracking/Liebenberg-2013-The-Origin-of-Science.pdf#page=72">Liebenberg’s account, pp. 72–73 ↗</a></p>
+        <p>Think about what Kleinman had established. He had found the trail again. The later prints supported an encounter. His explanation was useful enough to take him to the next piece of evidence. The prints alone could never tell him what the lion had heard.</p>
+        <p>Try the same reasoning in this simplified example. A lion’s last print points towards two possible routes, one to the trees and one to water. A tracker has time to inspect just one patch of ground.</p>
+    <figure class="eg-trail" id="trail">
       <div class="eg-map">
         <img src="trail.svg" width="520" height="350" alt="Beyond the last print, both proposed routes pass A before they fork. The way to the trees crosses soft sand at B. The way to water crosses bare rock at C.">
         <div class="eg-points" role="group" aria-label="Choose where to search">
@@ -19,8 +69,8 @@
         </div>
       </div>
       <figcaption>
-        <span class="eg-label">A thought experiment · Two possible routes</span>
-        <p class="eg-invite">Which spot would tell you the most? <strong>Choose A, B or C</strong> on the map. Assume fresh sand records a crossing and bare rock leaves no print.</p>
+        <span class="eg-label">An illustration · Two possible routes</span>
+        <p class="eg-invite">You can inspect one spot. Which would tell you the most? <strong>Choose A, B or C</strong> on the map. Assume fresh sand records a crossing and bare rock leaves no print.</p>
         <div aria-live="polite" aria-atomic="true" class="eg-responses">
           <p data-answer="a"><strong>A · Both routes pass here.</strong> A print would support both stories. You could learn that the lion came this far and still have no idea which way it turned.</p>
           <p data-answer="b"><strong>B · This is the most useful check.</strong> Only the route to the trees crosses this sand. Find a fresh print and you have reason to head for the trees. Find undisturbed sand and you should reconsider that route.</p>
@@ -28,84 +78,74 @@
         </div>
       </figcaption>
     </figure>
-  </div>
-
-  <div class="eg-grid">
-    <nav class="eg-nav" aria-label="Guide sections">
-      <span class="eg-label">In this guide</span>
-      <a href="#tracking">The Kalahari lesson</a>
-      <a href="#logic">From a hunch to a test</a>
-      <a href="#explore">Keeping ideas alive</a>
-      <a href="#rely">When to trust a forecast</a>
-      <a href="#choose">Where to measure next</a>
-      <a href="#limits">When to stop looking</a>
-      <a href="#sources">Evidence &amp; sources</a>
-      <a href="#citation">Paper &amp; citation</a>
-    </nav>
-    <div class="eg-story">
-      <section id="tracking">
-        <div class="eg-label">Human reasoning</div>
-        <h2>The tracker who drove ahead</h2>
-        <p>In the Kalahari, ranger and master tracker <a href="https://cybertracker.org/track/master-trackers/">Karel Kleinman</a> showed Louis Liebenberg the prints of a male lion on a dune. The lion had got up, trotted uphill, paused and moved off again. Kleinman thought it had heard a lioness.</p>
-        <p>He got into his vehicle, drove around the dunes and picked up the trail where he expected it to be. Further on, he found signs that the lion had met two others, a male and a female. <a class="eg-cite" href="https://cybertracker.org/downloads/tracking/Liebenberg-2013-The-Origin-of-Science.pdf#page=72">Liebenberg’s account, pp. 72–73 ↗</a></p>
-        <p>Think about what Kleinman had established. He had found the trail again. The later prints supported an encounter. What the lion heard on the dune was still an inference. The map above is our own example of this kind of reasoning.</p>
-        <h3>Could tracking have helped humans learn to do science?</h3>
-        <p>In <cite>The Art of Tracking</cite> (1990), Liebenberg proposed that the demands of following animals may have helped shape our capacity for scientific reasoning. He distinguishes <a href="https://cybertracker.org/downloads/tracking/Liebenberg-2013-The-Origin-of-Science.pdf#page=110">three ways of reading a trail</a>.</p>
-        <dl class="eg-modes">
-          <div><dt>Simple tracking</dt><dd>Follow a sequence of clear prints while the ground records each step.</dd></div>
-          <div><dt>Systematic tracking</dt><dd>Piece together faint marks, disturbed stones and bent grass using experience of how animals move.</dd></div>
-          <div><dt>Speculative tracking</dt><dd>Imagine where the animal might have gone. Predict where a sign should be, go there and revise the story if the evidence goes against it.</dd></div>
-        </dl>
-        <p>Why might this ability have helped our ancestors? An animal can be long gone by the time someone has inspected every mark. A tracker who imagines a shortcut and checks it against fresh evidence might catch up. A tracker too attached to the first story might lose the trail altogether.</p>
-        <p>Liebenberg’s <a href="https://cybertrackerblog.org/2014/06/11/tracking-science-the-origin-of-scientific-thinking-in-our-paleolithic-ancestors/">account of how this ability evolved</a> is a hypothesis. Skilled trackers can combine these methods. Observing that skill today cannot date the birth of science or establish that it had a single origin.</p>
-      </section>
-      <section id="logic">
-        <div class="eg-label">From tracking to experiment</div>
-        <h2>What would change your mind?</h2>
-        <p>In 1964, John Platt described a practice he called <a href="https://doi.org/10.1126/science.146.3642.347">strong inference</a>. Put competing explanations on the table. Design a test whose possible outcomes could eliminate one of them. Then ask what alternatives remain.</p>
-        <p>The patch of sand at B illustrates why this takes judgement. The routes must differ there <em>and</em> the ground must be able to show the difference. A laboratory instrument has the same two requirements.</p>
-        <p>Consider our <a href="/research/acoustic-re-id-research/">work on bird calls</a>. A computer seems to recognise an individual bird. Has it learnt the bird’s voice? Or can it pick up clues from the place where we recorded it? We tried taking the bird’s voice away.</p>
-        <p>In a test with chiffchaffs recorded within a year, the system picked the right bird label <strong>73.7% of the time from background alone</strong>, compared with 76.5% from calls. We could no longer take a high score as evidence that the computer recognised a voice. The next test should ask whether it still recognises the bird when the surroundings change. <a class="eg-cite" href="/research/acoustic-re-id-research/">Acoustic study, check 02 ↗</a></p>
-        <p>What if the AI could propose that test itself? It would have to keep both explanations alive, work out where they make different predictions and decide what the result would justify. We can build those habits into three decisions. Our paper calls the rules governing them <strong>epistemic governance</strong>.</p>
-        <ol class="eg-logic">
-          <li><b>Explore</b><span>Which ideas still deserve a test?</span></li>
-          <li><b>Investigate</b><span>Where would the rivals leave different signs?</span></li>
-          <li><b>Rely</b><span>Do the remaining answers agree closely enough to act?</span></li>
-        </ol>
-        <aside class="eg-note">
-          <h3>What our study actually found</h3>
-          <p>When systems had to meet the same standard of evidence, choosing measurements that separated rival answers saved experiments in a controlled test. <strong>Our main comparison failed.</strong> We did not beat two less cautious alternatives on the required combination of speed and correct approvals. Those alternatives made more errors.</p>
-          <p>Across nine linked studies, we tested algorithms in simulations and on existing laboratory records. The tracking story explains the design. Our experiments cannot establish how human reasoning evolved.</p>
-        </aside>
+        <p>At A, the two stories make the same prediction. At C, the ground cannot record the difference. <strong>At B, the stories disagree and the ground can show it.</strong> A scientist needs both conditions when choosing a measurement.</p>
+        <h3 id="logic">The step we want AI to take</h3>
+        <p>Liebenberg’s <a href="https://cybertrackerblog.org/2014/06/11/tracking-science-the-origin-of-scientific-thinking-in-our-paleolithic-ancestors/">evolutionary account</a> is a hypothesis. Trackers combine these skills. Their expertise today cannot tell us when science began or whether it had one origin. The practice of testing rival explanations also has a long history in science, including John Platt’s account of <a href="https://doi.org/10.1126/science.146.3642.347">strong inference</a>.</p>
+        <p>For AI, the parallel is a change in what we ask it to learn. Reading patterns in an existing dataset is like following visible signs. Scientific reasoning also requires imagining rival explanations, predicting what each would imply somewhere new, and choosing where to look. In the bird example, an AI could ask for the same bird recorded elsewhere, or for the same place recorded without the bird. Each tests an explanation that another recording under familiar conditions might leave intact.</p>
+        <p>A tracker can follow a hunch without claiming to know where the animal is. <strong>Can an AI use an uncertain explanation to discover something, while still refusing to act as if the explanation were true?</strong></p>
       </section>
       <section id="explore">
-        <div class="eg-label">Lesson 01 · Simulated devices</div>
-        <h2>A weak clue can lead to a good test</h2>
-        <p>Imagine a chain of sensors. The first changes a signal, the next changes it again, and so on. You have noisy readings from each. If you must prove every intermediate step before looking further, a single unlucky reading can stop the search.</p>
-        <p>We let a tentative model suggest what to try next. We then used readings from several linked devices together to improve the fit. A separate check on fresh readings still had to approve the finished prediction before it could replace a measurement.</p>
-        <figure class="eg-figure">
-          <h3>How often was the prediction close enough?</h3>
-          <div class="eg-bars">
-            <div><span>Only checked steps could guide the search</span><strong>41.30%</strong><i style="--length:41.30%" aria-hidden="true"></i></div>
-            <div><span>Tentative steps could guide it too</span><strong>70.51%</strong><i style="--length:70.51%" aria-hidden="true"></i></div>
-            <div><span>We also fitted related readings together</span><strong>79.12%</strong><i style="--length:79.12%" aria-hidden="true"></i></div>
-          </div>
-          <figcaption>High noise, 4,608 requests per method. The bars include predictions that the system withheld. With joint fitting, 6 of the 2,777 predictions it approved were wrong (0.22%). <a href="main.pdf#page=4">Table 2, WP09</a> · <a href="fig1.svg">Research figure 1</a></figcaption>
+        <div class="eg-label">Four lessons from nine studies · 01</div>
+        <h2>Demanding proof too early can stop discovery</h2>
+        <p>We investigated this question in nine linked studies, from simulated devices to five public laboratory archives and a controlled test of experimental design. The failures in one study shaped the next. The algorithms made their decisions without calling a language model.</p>
+        <p>Our first devices passed a signal along a chain. A system inferring how the last device worked might need several earlier steps to be right. Each noisy test could reject a correct step. When every step on a route must pass on its only attempt, those chances of success multiply. A long route can become very unlikely to survive. <a class="eg-cite" href="main.pdf#page=3">Proposition 1 ↗</a></p>
+        <p>We gave an unverified model permission to suggest what to try next. We also let the system use readings it had already paid for across the chain to improve its estimates of shared quantities. Only a finished prediction, fixed in advance and checked on fresh readings, could earn permission to skip a measurement.</p>
+        <figure class="eg-table">
+          <table>
+            <caption>Which change improved discovery and which reduced mistakes?</caption>
+            <thead><tr><th scope="col">High noise · Same simulated devices</th><th scope="col">Predictions within tolerance</th><th scope="col">Errors among approvals</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Build on verified steps only</th><td>41.30%</td><td>7.59%</td></tr>
+              <tr><th scope="row">Allow tentative steps too</th><td>70.51%</td><td>7.25%</td></tr>
+              <tr><th scope="row">Also refit shared quantities together</th><td>79.12%</td><td>0.22%</td></tr>
+            </tbody>
+          </table>
+          <figcaption>4,608 requests per method. The middle column includes predictions the system withheld. The final column counts errors only where it authorised reliance. <a href="main.pdf#page=4">WP09, Table 2</a> · <a href="fig1.svg">Original figure 1</a></figcaption>
         </figure>
-        <p>We had given the system the possible ways a device could change the signal. When we removed that list in the next study, every one of <strong>6,673 approved predictions</strong> passed the test on familiar inputs. At the new settings, <strong>6,166 failed</strong>. Repeating a test where two explanations agree tells you little about where they part company. <a class="eg-cite" href="main.pdf#page=7">Table 4, WP10 ↗</a></p>
+        <p><strong>Giving tentative ideas a chance mainly helped the search.</strong> The large reduction in errors came when we also fitted related readings together. That system made six mistakes in 2,777 approvals. We had supplied the list of possible signal transformations. What would happen if the AI had to learn those too?</p>
       </section>
       <section id="rely">
-        <div class="eg-label">Lesson 02 · Five laboratory archives</div>
-        <h2>Agreement can hide a mistake</h2>
-        <p>We hid part of each laboratory record and asked the system to predict what the researchers had measured. A request for a reading revealed an existing value. We commissioned no new laboratory work.</p>
-        <p>In one test on <a href="https://www.nonlinearbenchmark.org/benchmarks/cascaded-tanks">two connected water tanks</a>, just one of six models passed the check in each run. A single survivor cannot disagree with itself. A neural network meant to challenge it did worse on the check data, so it raised no alarm. <strong>36 of 90 approved forecasts were wrong.</strong> <a class="eg-cite" href="main.pdf#page=8">Section 3.5, WP14 ↗</a></p>
-        <p>There was a cost to checking, too. Holding readings back for tests left fewer for learning. In the optical study, the split-data system got 9 of 33 predictions within tolerance. A full-data fit got 33 of 33. Several things changed between methods, so the comparison cannot tell us how much of that gap the split caused. <a class="eg-cite" href="main.pdf#page=9">Table 5 ↗</a> · <a class="eg-cite" href="fig2.svg">Research figure 2</a></p>
-        <h3>Is there one answer that works for both models?</h3>
-        <p>We tried a different approach. Fit the available readings together and keep several explanations that fit well enough. At the new setting, look at the whole range of their answers. For a single number, the middle of that range makes the largest possible miss as small as it can be. This is the <strong>minimax</strong> choice.</p>
+        <div class="eg-label">Lesson 02 · Extrapolation</div>
+        <h2>Checking familiar ground can hide a mistake ahead</h2>
+        <p>We removed the list of transformations. In one test, every one of <strong>6,673 approved forecasts</strong> passed the tolerance check on familiar inputs. At the unseen settings, <strong>6,166 failed (92.40%)</strong>. If two possible laws agree everywhere you have looked, repeating the same measurements more precisely cannot reveal where they diverge. <a class="eg-cite" href="main.pdf#page=7">WP10, Table 4 ↗</a></p>
+        <p>We then tried checking where rival models disagreed most. On the same set of forecasts, switching from uniform checks to these targeted checks cost us a net 127 correct approvals while removing 101 wrong ones. Choosing between two ideas and deciding whether to rely on the winner are different jobs. In this comparison the targeted checks caught more errors at the cost of rejecting even more correct answers. <a class="eg-cite" href="main.pdf#page=7">WP12, section 3.2 ↗</a></p>
+        <h3>Three ways the laboratory checks failed</h3>
+        <p>We next hid parts of <a href="#archives">five public laboratory archives</a>. The algorithms could pay for a measurement by revealing an existing record. These were real observations, with no new laboratory experiments commissioned for this paper.</p>
+        <dl class="eg-modes">
+          <div><dt>Too little data left to learn</dt><dd>We divided a fixed allowance between initial fitting, diagnostic measurements and two independent checks. The system recovered 9 of 33 optical responses and 111 of 156 concrete strengths. A passive method fitting all the data recovered 33 and 125 respectively. Other differences between the methods prevent us from attributing the entire gap to the split. <a href="main.pdf#page=9">Table 5</a></dd></div>
+          <div><dt>A committee of one</dt><dd>On the water tanks, only one of six candidates passed the check in each run. Disagreement among survivors was exactly zero whatever the survivor predicted. Yet 36 of 90 approvals were wrong. <a href="main.pdf#page=8">Proposition 2</a></dd></div>
+          <div><dt>A silent alarm</dt><dd>We asked an independent predictor to challenge the physical models. On the tanks the challenger did worse on the check, so it raised no alarm. Across the study the alarm initially fired in two of 24 runs. Neither attempted repair closed the required gap. <a href="main.pdf#page=8">WP14, sections 3.4–3.5</a></dd></div>
+        </dl>
+        <p>On a different task we saw the opposite problem. A model predicted all 19 aluminium curves at 300 °C accurately in one run. We approved none of them because another model passed the earlier check and predicted a collapse in stress. We needed a way to tell when disagreement really prevented a useful answer. <a class="eg-cite" href="main.pdf#page=7">WP13 ↗</a> · <a class="eg-cite" href="fig2.svg">Original figure 2</a></p>
+      </section>
+      <section id="boundaries">
+        <div class="eg-label">Lesson 03 · Five laboratory archives</div>
+        <h2>Can one answer satisfy every plausible explanation?</h2>
+        <p>We put all the available measurements back into fitting. For each question we kept competing models that fitted the evidence well enough, including models with different mathematical forms. Researchers call such a collection a <strong>Rashomon set</strong>. We could only examine the alternatives our search found.</p>
+        <p>Our first rule demanded that every pair of predictions be less than one tolerance apart. That can be too strict. Imagine disagreeing about how far away an animal is. Both estimates could be close enough to a point between them even if neither estimate is close enough to the other.</p>
+        <p>For a single number the best compromise is halfway between the lowest and highest predictions. For a whole curve, picture the smallest circle enclosing the competing forecasts, each represented by a dot. Its centre makes the largest possible miss as small as it can be. This is the <strong>minimax centre</strong>. We can rely on it within this collection only if every forecast lies strictly within tolerance of the centre.</p>
+        <figure class="eg-figure eg-geometry">
+          <h3>Why changing the centre matters</h3>
+          <p>Each shaded band shows answers one model would accept. The dots mark the two predictions.</p>
+          <div class="eg-rulers" role="img" aria-label="In the first example each prediction falls outside the other model’s band, but the bands overlap, so a middle answer works. In the second the bands are disjoint and no answer works for both.">
+            <div><b>A middle answer works</b><span class="eg-track eg-overlap"><i></i><i></i><em></em></span></div>
+            <div><b>No answer works for both</b><span class="eg-track eg-apart"><i></i><i></i><em></em></span></div>
+          </div>
+          <figcaption>Illustration for one number. The dashed line marks the midpoint. If the two predictions differ by twice the tolerance or more, their acceptable ranges cannot overlap. <a href="main.pdf#page=10">Section 4.3</a></figcaption>
+        </figure>
+        <h3>What changed with exactly the same fitted models?</h3>
+        <dl class="eg-cases">
+          <div><dt>Aluminium at 300 °C</dt><dd>We went from no approvals to <strong>57 out of 57 correct approvals</strong>. The 19 curves were each evaluated under three fits. Changing the centre and the approval rule was enough.</dd></div>
+          <div><dt>Silverbox oscillator</dt><dd>All 237 forecasts were correct and approved under both rules, including all 51 high-amplitude cases.</dd></div>
+          <div><dt>Water tanks, concrete and optical density</dt><dd>We withheld every answer. In every case we found two fits at least twice the allowed error apart. Changing the centre could never fix that disagreement.</dd></div>
+          <div><dt>Aluminium under plane strain</dt><dd>When the material could no longer deform freely in one direction, 72.2% of requests got a correct approval, but <strong>27.8% of approvals were wrong</strong>. The fitted models missed part of the effect of the new loading conditions.</dd></div>
+        </dl>
+        <p class="eg-small"><a href="main.pdf#page=11">Before and after, Table 6</a> · <a href="#archives">Sources for all five archives</a></p>
+        <p>There is an important asymmetry. One additional model can overturn an approval. But once we find two incompatible predictions, adding more models cannot make those two agree. To resolve the disagreement we need evidence that rules at least one of them out.</p>
         <figure class="eg-figure eg-interval">
           <div class="eg-label">Try it · Optical density</div>
           <h3>Can you find a prediction inside both bands?</h3>
-          <p>Two curves fit the earlier readings. At the highest concentration, 12.5, they predict different optical densities. Each band shows answers less than 0.15 from one prediction.</p>
+          <p>Two curves fit the earlier readings from a laboratory test that measures how much light a sample absorbs. At the highest concentration, 12.5, they predict different optical densities. Each band shows answers less than 0.15 from one prediction.</p>
           <div class="eg-axis" role="img" aria-label="The range within 0.15 of 1.664 lies entirely below the range within 0.15 of 2.185. The two bands never overlap.">
             <div class="eg-band eg-low"><b>1.664</b></div>
             <div class="eg-band eg-high"><b>2.185</b></div>
@@ -118,27 +158,22 @@
           </div>
           <figcaption>The two predictions are about 0.52 apart. Two allowances of 0.15 cover only 0.30. No answer satisfies both. This example was chosen after scoring. The slider uses the rounded values shown. <a href="main.pdf#page=10">Section 4.4</a> · <a href="fig3.svg">See the original curves</a></figcaption>
         </figure>
-        <h3>What happened when we changed the decision rule?</h3>
-        <p>For a whole curve, picture the smallest circle around a group of dots, with each dot standing for one forecast. We used the centre and checked whether every retained forecast was closer than the allowed error. We kept the fitted models fixed. The centre and the decision to approve could both change.</p>
-        <dl class="eg-cases">
-          <div><dt>Aluminium at 300 °C</dt><dd>The earlier rule withheld every answer. The new rule approved all 57 correctly. That means 19 measured curves evaluated in three fitting runs.</dd></div>
-          <div><dt>Silverbox oscillator</dt><dd>All 237 forecasts met tolerance and were approved under both rules, including the 51 high-amplitude cases.</dd></div>
-          <div><dt>Water tanks, concrete and optical density</dt><dd>The new rule withheld every answer. Each case had two acceptable fits whose forecasts were at least twice the tolerance apart. A further measurement might still separate them.</dd></div>
-          <div><dt>Aluminium under a different load</dt><dd>When the material was constrained from deforming in one direction, 72.2% of requests got a correct approval. <strong>27.8% of approved answers were wrong.</strong> The models could agree and still miss how the material responded.</dd></div>
-        </dl>
-        <p class="eg-small"><a href="main.pdf#page=11">Full results, Table 6</a> · <a href="#archives">Laboratory sources</a></p>
-        <p>A circle can only surround the dots we put into it. We searched a limited set of models. We could miss a good explanation, or the true behaviour could lie outside every family we tried.</p>
+        <p>These two curves fit the observations we had. They might still give different readings in a new experiment. That leaves the question a tracker would ask. Where should we look?</p>
       </section>
       <section id="choose">
-        <div class="eg-label">Lesson 03 · Choosing an experiment</div>
-        <h2>Look where the answers would differ</h2>
-        <p>Suppose you want to know how far a moving part will travel. Your instrument also records a reference signal that fluctuates far more than the part moves. You could learn a great deal about the reference signal and still know very little about the motion.</p>
-        <p>We built that distraction into four computer simulations. Each method had the same measurement budget. Three of the methods used the same rule for approving predictions, so we could compare how they chose the next experiment.</p>
+        <div class="eg-label">Lesson 04 · Choosing an experiment</div>
+        <h2>Measure what could change the answer</h2>
+        <p>Imagine a tracker beside a river. The bank changes constantly as water moves the sand. A survey of the bank would reveal a great deal of change, yet tell us very little about which path the lion took.</p>
+        <p>We built a controlled version of that distraction into four simulations covering enzyme kinetics, stress under heat and load, a moving part that can hit a stop, and water flowing between tanks. A separate reference signal could vary enormously without changing the answer we wanted. Researchers call this kind of unknown a <strong>nuisance</strong>. Here we deliberately made it independent of the target. <a class="eg-cite" href="main.pdf#page=12">Experimental design ↗</a></p>
+        <p>We gave each method the same four starting experiments and a budget of twelve in total. At each step it could choose an unused experiment from a list of 64. The following three methods had to meet exactly the same standard across all candidate families before approving a prediction.</p>
         <dl class="eg-modes">
-          <div><dt>Global variance</dt><dd>Look where the readings vary most overall, including the reference signal.</dd></div>
-          <div><dt>Witness pair</dt><dd>Find the two models furthest apart on the answer you want. Measure where their readings differ most relative to the noise.</dd></div>
-          <div><dt>Minimax lookahead</dt><dd>For each possible experiment, consider the reading that would leave the most doubt. Choose the experiment with the smallest such remaining doubt.</dd></div>
+          <div><dt>Global variance (B)</dt><dd>Measure where the predicted readings vary most overall, including the reference signal.</dd></div>
+          <div><dt>Witness pair (P)</dt><dd>Find the two plausible models that disagree most on the answer we need. Measure where that pair predicts the clearest difference relative to sensor noise.</dd></div>
+          <div><dt>Minimax lookahead (M)</dt><dd>Consider which rival models could still fit the same next reading. Pick the experiment that leaves the least doubt about the answer in the worst case.</dd></div>
         </dl>
+        <h3>Why a rule can keep looking in the wrong place</h3>
+        <p>For any number of distracting measurements we can construct a problem where the global rule takes every one before it chooses the useful measurement. The witness pair, minimax lookahead and an exact rule aimed at reducing uncertainty in the target all choose the useful measurement first.</p>
+        <p>That is a mathematical example with specific conditions. Each distraction must be separate, amplified and available once, and the checks must remain unresolved as the distractions accumulate. In a real lab a reference signal that helps calibrate an instrument can be worth measuring. <a class="eg-cite" href="main.pdf#page=14">Proposition 3 and proof ↗</a></p>
         <figure class="eg-figure">
           <div class="eg-label">128 cases · Strong distraction · Answer within reach</div>
           <h3>How long until the first correct approval?</h3>
@@ -149,37 +184,15 @@
           </div>
           <figcaption>Average count including four starting experiments. Each run had a budget of 12. A run with no correct approval by then counted as 13. <a href="main.pdf#page=15">Table 7</a> · <a href="fig4.svg">Research figure 4</a></figcaption>
         </figure>
-        <p>On the first extra measurement chosen by global variance, the reference channel accounted for a median <strong>99.97% of predicted variation</strong>. For the witness pair it was 1.43%, and for minimax lookahead 0.86%. These percentages describe the signal in the selected reading.</p>
-        <p>Minimax lookahead saved <strong>3.24 experiments</strong> on average compared with global variance. The share of requests that got a correct approval rose by <strong>36.89 percentage points</strong>. Compared with a fixed sampling plan held to the same approval rule, the gains were 1.93 experiments and 22.05 points. <a class="eg-cite" href="main.pdf#page=21">Paired comparisons, Table 11 ↗</a></p>
-        <h3>Why the main test still failed</h3>
-        <p>Before scoring, we had also required the targeted methods to beat two alternatives that could answer sooner. One accepted every prediction. The other checked only its preferred family of models. Both gave more correct approvals and got there faster. They also made mistakes.</p>
-        <figure class="eg-table">
-          <table>
-            <caption>Same 128 cases, nine checkpoints per case</caption>
-            <thead><tr><th scope="col">Decision rule</th><th scope="col">Correct approvals<br>per request</th><th scope="col">Errors among<br>approvals</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Always answer</th><td>89.50%</td><td>10.50%</td></tr>
-              <tr><th scope="row">One model family</th><td>81.51%</td><td>5.53%</td></tr>
-              <tr><th scope="row">Global variance</th><td>42.80%</td><td>0.00%</td></tr>
-              <tr><th scope="row">Witness pair</th><td>79.08%</td><td>0.00%</td></tr>
-              <tr><th scope="row">Minimax lookahead</th><td>79.69%</td><td>0.00%</td></tr>
-            </tbody>
-          </table>
-          <figcaption>The first percentage counts correct approvals across all requests. The second counts mistakes only among the answers approved. A system that withholds an answer cannot earn credit or make a wrong approval on that request. Zero observed errors cannot establish zero future risk. <a href="main.pdf#page=15">Table 7</a></figcaption>
-        </figure>
-        <h3>What changed our minds?</h3>
-        <p>We also found a flaw in how we had implemented a competing method. When we corrected it and tested fresh cases, the competing method needed about as many experiments as the witness pair. The witness pair still took about a fifth of the computing time in our implementation. <a class="eg-cite" href="main.pdf#page=16">Follow-up study ↗</a></p>
-        <details>
-          <summary>How the numerical shortcut affected the comparison</summary>
-          <p>Another method estimated how much an experiment would reduce uncertainty in the answer. Our first numerical shortcut, called cubature, introduced an artificial link between the answer and the reference signal. We ran a separate study with fresh cases, treating those parts separately and using more calculation points.</p>
-          <p>Under strong distraction, the revised method and the witness pair both gave 80.82% correct approvals per request. Minimax lookahead gave 80.90%. The average experiment counts were 5.68, 5.72 and 5.71 respectively. We found no clear lead in sample efficiency. These results cannot establish that the methods are equivalent.</p>
-          <p>The witness pair was the simplest and fastest of these three implementations. Across both distraction levels, including setup, it used 20.16 CPU seconds, compared with 23.29 for minimax and 102.75 for the revised method. The cost depends on the code and hardware. <a href="main.pdf#page=16">Section 5.6</a> · <a href="fig5.svg">Research figure 5</a></p>
-        </details>
-      </section>
-      <section id="limits">
-        <div class="eg-label">Lesson 04 · The limits of the instrument</div>
-        <h2>More evidence, or a different instrument?</h2>
-        <p>In the optical example, a new reading might separate the two curves. There is a more difficult case. Imagine a moving part that might hit a soft stop or a hard one. If the machine cannot push the part far enough to make contact, what could its motion tell us about the stop?</p>
+        <p>In these 128 cases, a suitable experiment could expose the difference. On the first extra measurement chosen by global variance, the reference signal accounted for a median <strong>99.97% of the predicted variation</strong>. For the witness pair it was 1.43% and for minimax lookahead 0.86%. The percentages describe variation in the selected reading. They do not count wasted experiments.</p>
+        <p>We counted how often the system both approved an answer and got it right. We call this <strong>useful coverage</strong>. The denominator includes every request, even when the system declined to answer.</p>
+        <aside class="eg-note">
+          <h3>The gain at the same standard of evidence</h3>
+          <p>Under strong distraction, minimax lookahead improved useful coverage by <strong>36.89 percentage points</strong> over global variance and saved <strong>3.24 experiments</strong> on average. Against a fixed sampling plan held to the same standard, the gains were 22.05 points and 1.93 experiments.</p>
+          <p>The simpler witness pair saved 3.20 experiments over global variance and gained 36.28 points. <a href="main.pdf#page=21">Paired comparisons and uncertainty intervals, Table 11</a></p>
+        </aside>
+        <h3 id="hidden">When no permitted experiment can help</h3>
+        <p>Now imagine a moving part that could hit either a spring or a rigid stop. The machine cannot push it far enough to make contact. Even a perfect record of its motion up to that limit cannot tell us which stop is there.</p>
         <figure class="eg-figure eg-stop">
           <svg viewBox="0 0 540 248" role="img" aria-labelledby="stop-title stop-desc">
             <title id="stop-title">Two stops, the same reachable motion</title>
@@ -206,18 +219,80 @@
           </svg>
           <figcaption>Illustration of the contact example in <a href="main.pdf#page=12">section 5.2</a>. If the two stops differ only on contact, measuring the permitted motion more precisely cannot identify the stop.</figcaption>
         </figure>
-        <p>In all <strong>256 hidden cases</strong>, both targeted methods produced a pair of possible models that would give the same pattern of readings at every permitted setting, yet require incompatible answers. Either model could have generated the evidence. That is a proof of a limit of those measurements. Simply running out of budget would prove much less.</p>
-        <p>This was a deliberately controlled test with 768 simulated runs per method. We specified the possible model families and knew how much random noise the instruments added. The same guarantee does not extend to the five laboratory archives. <a class="eg-cite" href="main.pdf#page=13">The argument and its assumptions ↗</a></p>
-        <h3>Back to the trail</h3>
-        <p>At the fork, the better question was where the lion would have had to leave a sign. If every route crossed bare rock, a more determined search for prints might achieve nothing. A tracker could try a different kind of evidence, perhaps a sound or a disturbance in the grass.</p>
-        <p>That is where we think the evolution of AI scientific reasoning can take a lesson from human reasoning. A system can learn to say <em>what it expects to find, where to look and what would make it change its mind</em>. When the available tools cannot answer, it should be able to explain why and identify what a new observation would have to reveal.</p>
-        <p>Our study tests parts of that process. Designing a new instrument to overcome a demonstrated limit remains a question for future work.</p>
-        <a class="eg-cite" href="#eg-title">Return to the two trails ↑</a>
+        <p>For each of the <strong>256 hidden cases</strong>, both targeted methods supplied a pair of possible models. Each pair predicts the same distribution of readings at every setting the instrument can reach, yet the two answers at the target are too far apart for any single prediction to satisfy both. Even a system that chooses each new test in response to earlier results would see equally plausible evidence either way.</p>
+        <p>That is a proof about what those measurements can reveal. It is a stronger statement than “we ran out of experiments”. In the optical example we showed only that the readings already collected were insufficient. <a class="eg-cite" href="main.pdf#page=13">The three possible decisions ↗</a> · <a class="eg-cite" href="main.pdf#page=17">Full study outcomes ↗</a></p>
+      </section>
+      <section id="contribution">
+        <div class="eg-label">How this fits into current research</div>
+        <h2>What is new in our approach?</h2>
+        <p>Suppose an AI gets to a correct answer sooner. Did it choose a better experiment, or did it give itself permission to answer on weaker evidence? <strong>Our contribution is a way to separate those effects, a mathematical example where the distinction matters, and an experimental record of where the approach works and fails.</strong></p>
+        <h3>What earlier research had already established</h3>
+        <p><a href="https://doi.org/10.1063/1.4953795">Letham and colleagues (2016)</a> already searched for pairs of models that fit the evidence yet make very different predictions, and used that difference to evaluate experiments. <a href="https://arxiv.org/pdf/2612.28649#page=29">Lone and colleagues (2026)</a> go particularly close to our question. They allow for bounded measurement errors in mechanics. They use pairs of rival models to demonstrate ambiguity and describe both separating a witness pair and minimising the worst remaining uncertainty.</p>
+        <p><a href="https://arxiv.org/abs/2610.34514">Mlodozeniec and Frei (2026)</a> show how similarly good fits can lead to conflicting predictions about how AI performance will scale. <a href="https://doi.org/10.1088/1361-6420/aad210">Goal-oriented design</a> already directs experiments towards a particular answer, and <a href="https://proceedings.mlr.press/v244/sloman24a.html">Bayesian researchers</a> have studied the effects of distracting unknowns. Our question is what these ideas buy us when the next measurement depends on earlier, noisy readings and every method has to justify its answer by the same rule. <a class="eg-cite" href="main.pdf#page=2">Comparison with prior work, Table 1 ↗</a></p>
+        <h3>Four contributions we can defend</h3>
+        <ol class="eg-advances">
+          <li><h4>Separate the right to investigate from the right to rely.</h4>
+            <p>We show how a sequence of individually reasonable checks can block a discovery. We then test two changes separately. A provisional model can propose a better descendant without passing on any authority to skip a measurement. Fitting shared quantities across the chain improves the descendant before it faces its own test. The <a href="#explore">three-way comparison</a> shows why these changes do different jobs.</p></li>
+          <li><h4>Locate the failure in the evidence, the decision or the models.</h4>
+            <p>We followed failures across five laboratory archives and then changed the decision rule while keeping the fitted alternatives fixed. That comparison separates a needlessly strict rule at 300 °C from incompatible optical forecasts and a shared blind spot under plane strain. These diagnoses call for different responses. Change the rule, collect discriminating evidence, or reconsider the range of models. <a href="#boundaries">See the same-model comparison.</a></p></li>
+          <li><h4>Make the standard of proof explicit as the AI chooses its own tests.</h4>
+            <p>In the controlled study we calculate the exact lowest and highest value of a single target across every model family still consistent with the noisy readings. Each family can have a whole range of parameter values. We account for every scheduled check, even though earlier readings determine which test the system chooses next. With the same rule in place, the system can approve an answer, leave it open, or produce two models that prove why the instrument cannot settle it.</p>
+            <p>We also show <a href="main.pdf#page=14">how any chosen number of distractions can delay a rule that seeks the most variation</a>. We then measure that effect in four simulations while keeping the approval rule fixed. This isolates the value of the next measurement.</p></li>
+          <li><h4>Reuse the work of checking an answer to choose the next experiment.</h4>
+            <p>Calculating the lowest and highest possible answers already gives us two models that attain them. The witness-pair method can use them immediately, even when the two models belong to different families. It avoids averaging over many possible future readings. We also show how to calculate the more demanding minimax alternative by asking which two models could survive the <em>same</em> future reading. The decisive pair may change. <a href="main.pdf#page=18">Derivation, Appendix A</a></p>
+            <p>In the follow-up, the simple pair rule used about <strong>one fifth of the CPU time</strong> of our revised goal-oriented method, with no clear difference in the number of experiments needed. <a href="#sensitivity">See the corrected comparison.</a></p></li>
+        </ol>
+        <div class="eg-note">
+          <h3>What the statistical guarantee means</h3>
+          <p>Suppose the catalogue contains the true model and the independent sensor errors follow the normal distributions specified in the study, with known noise levels. We divide the allowance for error across the scheduled checks. The chance of even one wrong approval in a controlled run is then at most 5%.</p>
+          <p>This bounds how often a whole run can contain a mistake. It does not say that at most 5% of approved answers will be wrong. It gives no such guarantee on the five real archives. <a href="main.pdf#page=13">Assumptions and calculation, section 5.3</a></p>
+        </div>
+      </section>
+      <section id="limits">
+        <div class="eg-label">Results and limitations</div>
+        <h2>What failed and where our claims stop</h2>
+        <h3>We failed the main test we set ourselves</h3>
+        <p>Our original test required the same targeted method to deliver more correct approvals and to reach the first one sooner than each of three alternatives. Neither did. The two methods with less demanding approval rules got more answers right and answered sooner. They also made more mistakes.</p>
+        <figure class="eg-table eg-verdict">
+          <table>
+            <caption>128 resolvable cases with strong distraction</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Correct approvals per request</th><th scope="col">Errors among approvals</th><th scope="col">Mean wait</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Passive, always answer (A)</th><td>89.50%</td><td>10.50%</td><td>4.93</td></tr>
+              <tr><th scope="row">One family (C)</th><td>81.51%</td><td>5.53%</td><td>5.52</td></tr>
+              <tr><th scope="row">Global variance (B)</th><td>42.80%</td><td>0.00%</td><td>9.07</td></tr>
+              <tr><th scope="row">Witness pair (P)</th><td>79.08%</td><td>0.00%</td><td>5.87</td></tr>
+              <tr><th scope="row">Minimax (M)</th><td>79.69%</td><td>0.00%</td><td>5.83</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Correct approvals per request and errors among approvals across nine checkpoints per case. Mean wait counts experiments to the first correct approval, with 13 assigned if none occurred by 12. The last three methods share an approval rule. <a href="main.pdf#page=15">Table 7</a></figcaption>
+        </figure>
+        <p>Across all 768 simulated runs per method, the witness pair and minimax lookahead each recorded zero wrong approvals and proved the ambiguity in all 256 hidden cases. Zero observed errors cannot establish zero future risk. <a class="eg-cite" href="main.pdf#page=17">Section 6.1 ↗</a></p>
+        <h3 id="sensitivity">We corrected a comparison that favoured our approach</h3>
+        <p>Our original goal-oriented method used a numerical shortcut called <em>cubature</em>. A few points stood in for a continuous range of possibilities. The way we arranged them created an artificial link between the reference signal and the answer. The algorithm could therefore see value in measuring a distraction.</p>
+        <p>In a separate follow-up we kept the reference and signal calculations apart and used more points. We changed both features together, so we cannot say how much each contributed.</p>
+        <figure class="eg-table eg-cost">
+          <table>
+            <caption>Fresh cases, revised calculation</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Useful coverage</th><th scope="col">Mean wait</th><th scope="col">CPU time</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Factorised goal rule (F)</th><td>80.82%</td><td>5.68</td><td>102.75 s</td></tr>
+              <tr><th scope="row">Witness pair (P)</th><td>80.82%</td><td>5.72</td><td>20.16 s</td></tr>
+              <tr><th scope="row">Minimax (M)</th><td>80.90%</td><td>5.71</td><td>23.29 s</td></tr>
+            </tbody>
+          </table>
+          <figcaption>Coverage and wait in experiments are for strong distraction. CPU totals include setup and both distraction levels. <a href="main.pdf#page=16">Section 5.6</a> · <a href="fig5.svg">Original figure 5</a></figcaption>
+        </figure>
+        <p>Our revised method used 5.10 times as much CPU time as the witness pair on this hardware. The paired 95% interval for their difference in useful coverage ran from −1.39 to +1.39 percentage points. We found no clear advantage in sample efficiency and did not establish equivalence. We compared our own implementations, without running the full published GO-CBED or vsOED policies.</p>
+        <h3>Even a perfect calculation can leave out the right explanation</h3>
+        <p>The high-temperature aluminium result and the 27.8% error rate under plane strain came from the same decision principle. Models that all miss the effect of a new loading condition can agree closely and still be wrong. We have no general solution to that problem. We have not shown that an AI can autonomously discover new physical laws.</p>
+        <h3>What a scientific AI should learn from a tracker</h3>
+        <p>Kleinman took a chance on where to look. Finding the tracks justified his choice of route. It still left open what the lion had heard. That distinction is the habit we want to build into AI as its scientific reasoning develops.</p>
+        <p><strong>A tentative explanation can be worth following long before it is worth trusting.</strong> We want a system that can say which part of its explanation the evidence supports, what would make it change its mind, and when it needs a different way of observing the world.</p>
       </section>
       <section id="sources">
-        <div class="eg-label">Evidence &amp; sources</div>
-        <h2>Where the ideas come from</h2>
-        <p>In the final study we compare ways of choosing experiments under a common standard for trusting the answer and examine where that standard breaks. The idea of testing rival explanations has a long history.</p>
+        <div class="eg-label">Key references</div>
+        <h2>Sources and evidence</h2>
         <h3>Tracking and human reasoning</h3>
         <ul class="eg-refs">
           <li>Louis Liebenberg introduced his argument in <cite>The Art of Tracking: The Origin of Science</cite> (David Philip, 1990). His <a href="https://cybertrackerblog.org/2014/06/11/tracking-science-the-origin-of-scientific-thinking-in-our-paleolithic-ancestors/">2013 essay in <cite>Skeptic</cite></a> sets out the evolutionary hypothesis.</li>
@@ -225,31 +300,28 @@
           <li>Tilman Lenssen-Erz and Andreas Pastoors, <a href="https://link.springer.com/chapter/10.1007/978-3-030-60406-6_6"><cite>Reading Spoor</cite> (2021)</a>, on Indigenous tracking knowledge and the interpretation of traces.</li>
           <li>John R. Platt, <a href="https://doi.org/10.1126/science.146.3642.347"><cite>Strong Inference</cite>, Science (1964)</a>, on designing tests that can rule out alternatives.</li>
         </ul>
-        <details>
-          <summary>Earlier and related work on choosing experiments</summary>
-          <ul class="eg-refs">
-            <li><a href="https://doi.org/10.1093/biomet/62.1.57">Atkinson and Fedorov (1975)</a> designed experiments to distinguish two models. <a href="https://doi.org/10.1063/1.4953795">Letham and colleagues (2016)</a> sought pairs that fit the observations yet disagree most about a prediction, and studied which new experiments could reduce that disagreement.</li>
-            <li><a href="https://doi.org/10.1186/1752-0509-6-120">Kreutz, Raue and Timmer (2012)</a> studied which predictions can be constrained by data. <a href="https://proceedings.mlr.press/v70/tosh17a.html">Tosh and Dasgupta (2017)</a> and <a href="https://proceedings.mlr.press/v337/nguyen26a.html">Nguyen and colleagues (2026)</a> studied how to choose observations when several models remain plausible.</li>
-            <li><a href="https://proceedings.mlr.press/v244/sloman24a.html">Sloman and colleagues (2024)</a> examine how uncertainty about other quantities can interfere with learning. <a href="https://arxiv.org/abs/2507.07359">Zhang and colleagues (2025, revised 2026)</a> direct experiments towards a particular causal question. Our numerical comparison uses our own implementation of a goal-directed rule.</li>
-            <li>Two related preprints consider <a href="https://arxiv.org/abs/2610.34514">different scaling curves that fit the same observations</a> (Mlodozeniec and Frei, 2026) and <a href="https://arxiv.org/abs/2612.28649">mechanical predictions across compatible models</a> (Lone and colleagues, 2026).</li>
-          </ul>
-        </details>
+        <h3>Prediction, competing models and experimental design</h3>
+        <ul class="eg-refs">
+          <li><a href="https://doi.org/10.1093/biomet/62.2.289">Atkinson and Fedorov (1975)</a> on distinguishing several models, <a href="https://doi.org/10.1016/j.automatica.2014.10.058">Tanaskovic, Fagiano and Morari (2014)</a> on worst-case design, and <a href="https://doi.org/10.1063/1.4953795">Letham, Letham, Rudin and Browne (2016)</a> on divergent predictions from models that fit the data.</li>
+          <li><a href="https://doi.org/10.1186/1752-0509-6-120">Kreutz, Raue and Timmer (2012)</a> on the range of plausible predictions, <a href="https://doi.org/10.1088/1748-0221/10/04/P04015">Dauncey and colleagues (2015)</a> on alternative background models, and <a href="https://doi.org/10.1371/journal.pcbi.1011417">Tönsing and colleagues (2023)</a> on finite-sample uncertainty.</li>
+          <li><a href="https://proceedings.mlr.press/v70/tosh17a.html">Tosh and Dasgupta (2017)</a> on diameter-based active learning and <a href="https://proceedings.mlr.press/v337/nguyen26a.html">Nguyen and colleagues (2026), REALITrees</a>, on asking questions when several decision trees fit well.</li>
+          <li><a href="https://doi.org/10.1088/1361-6420/aad210">Attia, Alexanderian and Saibaba (2018)</a> on designing for a target, <a href="https://proceedings.mlr.press/v244/sloman24a.html">Sloman and colleagues (2024)</a> on nuisance parameters, <a href="https://doi.org/10.1016/j.cma.2025.118068">Shen, Dong and Huan (2025), vsOED</a>, and <a href="https://arxiv.org/abs/2507.07359">Zhang and colleagues (2025, revised 2026), GO-CBED</a>, on sequential experimental design.</li>
+          <li><a href="https://arxiv.org/abs/2610.34514">Mlodozeniec and Frei, <cite>Ambiguous Fits</cite></a> (October 2026) and <a href="https://arxiv.org/abs/2612.28649">Lone, Prabhakaran, Zhuang and Rabczuk, <cite>Admissible-set physics</cite></a> (December 2026). Both are cited as preprints.</li>
+        </ul>
         <details id="archives">
           <summary>The five laboratory archives</summary>
           <ul class="eg-refs">
             <li><a href="https://data.mendeley.com/datasets/rd6jm9tyb6/1">Aluminium 6061-T651</a> · Shields, Mendeley Data, version 1. <a href="https://doi.org/10.1016/j.dib.2019.104085">Aakash, Connors and Shields (2019)</a> describe the tension tests.</li>
             <li><a href="https://www.nonlinearbenchmark.org/benchmarks/silverbox">Silverbox</a> · Wigren and Schoukens (2013), an electronic analogue of a nonlinear oscillator.</li>
-            <li><a href="https://doi.org/10.4121/12960104">Cascaded tanks</a> · Schoukens, Mattsson, Wigren and Noël (2020), water levels with overflow.</li>
+            <li><a href="https://doi.org/10.4121/12960104.v1">Cascaded tanks</a> · Schoukens, Mattsson, Wigren and Noël (2020), water levels with overflow.</li>
             <li><a href="https://modeldata.tidymodels.org/reference/concrete.html">Concrete strength</a> · Yeh’s concrete mixtures and curing ages, distributed in the modeldata package.</li>
             <li><a href="https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/DNase.html">DNase assay</a> · optical density at different concentrations, documented in R’s datasets package.</li>
           </ul>
         </details>
-        <details>
-          <summary>What was fixed in advance and what was checked later?</summary>
-          <p>The paper brings together nine linked studies (WP08–WP16). We reused some archives. The studies have local records of their files and rules, with no independent timestamp. A numerical fallback was documented before scoring the completed primary run. The check on the numerical approximation was a separate follow-up.</p>
-          <p>AI tools assisted with code, analysis and drafting. The archived algorithms did not call language models to decide which measurements to take. We have not demonstrated autonomous discovery of new physical laws. <a href="main.pdf#page=17">Disclosure and limits, section 6</a>.</p>
-          <p>See the <a href="https://github.com/OpenXeroth/epistemic-governance/blob/main/CLAIMS.tsv">claim ledger</a>, <a href="https://github.com/OpenXeroth/epistemic-governance/blob/main/MANIFEST.md">archive guide</a> and <a href="https://github.com/OpenXeroth/epistemic-governance/blob/main/MANIFEST.json">file digests</a>. The archived numerical audit covers the paper and its release materials. The tracking interpretation and interactive diagrams belong to this guide.</p>
-        </details>
+        <h3>What the audit covers</h3>
+        <p>This is a retrospective account of nine linked studies (WP08–WP16). We reused some archives. We recorded study rules and file hashes locally, without independent timestamps. A numerical fallback was documented before scoring the completed primary run. The follow-up on the numerical approximation had its own protocol and fresh cases.</p>
+        <p>The release audit checked 769 numerical and provenance entries and 13 complete tables with zero mismatches. It covers the manuscript and its archived release files. This illustrated article is a separate explanation. AI tools assisted with code, analysis and drafting. <a href="main.pdf#page=17">Disclosure and limits</a> · <a href="main.pdf#page=22">Reproducibility record</a></p>
+        <p><a href="https://github.com/OpenXeroth/epistemic-governance/blob/main/CLAIMS.tsv">Claim ledger</a> · <a href="https://github.com/OpenXeroth/epistemic-governance/blob/main/MANIFEST.md">Archive guide</a> · <a href="https://github.com/OpenXeroth/epistemic-governance/blob/main/MANIFEST.json">File digests</a> · <a href="https://github.com/OpenXeroth/epistemic-governance/blob/main/scripts/verify_manuscript_numbers.py">Verification script</a></p>
       </section>
       <section id="citation">
         <div class="eg-label">Paper &amp; citation</div>
