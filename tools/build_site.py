@@ -296,13 +296,13 @@ def paper_page(name, path, kind, description, links):
     ![Figure N](figures/...) and are served from /research/platonic-views/figures/. The page also serves the
     Markdown beside it, whose figure paths resolve to the same files."""
     text = (PV / f'{name}.md').read_text()
-    title, day, authors, body = text.split('\n\n', 3)
+    title, authors, body = text.split('\n\n', 2)
     title = title.removeprefix('# ')
     body = body.replace('](figures/', '](/research/platonic-views/figures/')
     page(path, title, description,
          f'<div class="subhero"><div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/research/">Research</a> / <a href="/research/platonic-views/">Platonic Views</a> / {kind}</div>'
          f'<div class="eyebrow">{kind} · draft</div><h1 class="paper-title">{escape(title)}</h1>'
-         f'<p class="fine">{escape(authors)} · {escape(day)}</p>'
+         f'<p class="fine">{escape(authors)}</p>'
          f'<div class="notice">This is the authors’ draft. It has not been posted on arXiv and has not been peer reviewed. {links}</div></div>'
          f'<article class="article paper">{markdown_html(body)}</article>', 'Research')
     (ROOT / 'research' / 'platonic-views' / f'{name}.md').write_text(text)

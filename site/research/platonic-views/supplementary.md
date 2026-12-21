@@ -1,7 +1,5 @@
 # Supplementary Information
 
-Draft of 21 December 2026. Not peer reviewed.
-
 Graham Wallington and Jackie Lighten, Xeroth AI Limited, United Kingdom
 
 Supplementary Information for the paper “A test of the Platonic Representation Hypothesis on real views of the world: how far can separately trained radar and camera neural networks agree on what they see?”.
