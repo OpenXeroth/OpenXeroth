@@ -94,7 +94,7 @@ Supplementary Tables 1 to 5 list every setting of the study with the file of the
 | Whitening | Each model's embeddings have the mean subtracted and are multiplied by the inverse square root of their covariance, both from its embeddings of the 4,040 tuning places on both dates | stage1.py: whitener |
 | Rotation | Orthogonal Procrustes on the first 1,000 tuning places | stage1.py: retrieval, FIT |
 | Retrieval | Cosine similarity between each test picture of model a, rotated, and every picture of model b in the same pool of 3,454. Reported: share of places with the picture of the same place in the first ten. A place scoring exactly the same as the right one counts half a rank | stage1.py: retrieval |
-| Canonical correlation | Canonical directions fitted on all tuning places; the correlation along each is measured on the test places; the mean over the 128 directions is reported | stage1.py: alignment |
+| Canonical correlation | Directions fitted on all tuning places as the singular directions of the cross-covariance of the two whitened embeddings on the scored date (the whitening uses both dates, so these are close to, but not exactly, that date's canonical directions); the correlation along each is measured on the test places; the mean over the 128 directions is reported | stage1.py: alignment |
 | 100 nearest places | By great-circle distance within the pool, the place itself included | analysis/stage1_score.py: load_geo |
 | Share, and retrieval through a fitted linear map | A linear map with an intercept is fitted on the 4,040 tuning places from the network's output to the anchor's whitened embedding. Share: R squared of its predictions on the test places, over all directions. The score file's direct_top10 is retrieval through that map | analysis/stage1_score.py: experiment_a |
 | Shared directions | Canonical directions fitted on tuning places whose correlation on test places exceeds 0.5 (pool 0, both dates) | analysis/stage1_score.py |
@@ -278,7 +278,7 @@ Supplementary Table 11 lists all 38 matched-pair networks that were trained, wit
 
 **Supplementary Table 11. Every matched-pair network.** Linear map: top-10 retrieval through a linear map fitted on the tuning places in place of whitening and a rotation. Share: the proportion of the variance of the anchor's whitened embedding that the map reproduces on the test places. Mean corr.: mean correlation with the anchor model.
 
-Supplementary Table 12 gives the remaining measures for the same networks. The mean correlation with directions chosen on the test places themselves is biased upward, because the directions are fitted to the places on which they are then scored; it is given to show that the conclusions do not depend on where the directions are fitted.
+Supplementary Table 12 gives the remaining measures for the same networks. The mean correlation with directions chosen on the test places themselves is the mean of the canonical correlations computed on the test places alone, and tends to overstate the population value because the directions are fitted to the places on which they are scored. It is not an upper limit on the mean correlation, which averages the correlation along each direction fitted on the tuning places separately: those directions are not uncorrelated with one another on the test places, so their average can exceed the test places' own canonical correlations, as it does in 12 of the 38 rows. The column is given to show that the conclusions do not depend on where the directions are fitted.
 
 | Input | Anchor model | Places | Date of anchor | Version | Mean corr. | Mean corr. with directions chosen on the test places | Ranked first among 100 nearest | In the first ten among 100 nearest |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -511,7 +511,7 @@ A copy of every model in the scaling experiments was saved every 1,953 steps and
 | 78,120 |  |  |  |  |  | 97.9% |
 | End of training | 73.3% | 93.1% | 97.4% | 99.5% | 97.6% | 97.9% |
 
-**Supplementary Table 16. Top-10 retrieval between two runs of the camera model at every 1,953 steps of training and at its end.** As Supplementary Table 15.
+**Supplementary Table 16. Top-10 retrieval between two runs of the camera model at every 1,953 steps of training and at its end.** Good views, LeJEPA objective. The mean over the three pairs of runs for the two smallest sets and the single pair for the others. An empty cell is a step beyond the end of that model's training.
 
 | Step | 3,973 places, 19,531 steps | 11,918 places, 19,531 steps | 35,755 places, 58,593 steps | 35,755 places, half the pairs from two dates | 71,661 places, 39,144 steps | 144,178 places, 78,757 steps |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -557,7 +557,7 @@ A copy of every model in the scaling experiments was saved every 1,953 steps and
 | 78,120 |  |  |  |  |  | 99.0% |
 | End of training | 90.9% | 98.3% | 98.6% | 99.8% | 99.1% | 99.0% |
 
-**Supplementary Table 17. Top-10 retrieval between two runs of the radar model at every 1,953 steps of training and at its end.** As Supplementary Table 15.
+**Supplementary Table 17. Top-10 retrieval between two runs of the radar model at every 1,953 steps of training and at its end.** Good views, LeJEPA objective. The mean over the three pairs of runs for the two smallest sets and the single pair for the others. An empty cell is a step beyond the end of that model's training.
 
 ![Supplementary Figure 2](figures/supplementary-figure-2.png)
 
@@ -590,8 +590,8 @@ Supplementary Tables 18 and 19 give every level and every difference in top-10 r
 | Good views minus bad views | 23.0 | 18.2 to 26.9 |
 | Good views minus two dates with no spatial change | 12.4 | 10.5 to 14.5 |
 | Good views: whitened objective minus LeJEPA | 0.5 | ‑1.1 to 2.5 |
-| 11,918 places minus 3,973 | 10.2 | 8.0 to 12.0 |
-| 35,755 places minus 11,918 | 9.4 | 7.3 to 11.4 |
+| 11,918 places minus 3,973, both at 19,531 steps | 10.2 | 8.0 to 12.0 |
+| 35,755 places minus 11,918, both at 19,531 steps | 9.4 | 7.3 to 11.4 |
 | 71,661 places minus 35,755 | 3.9 | 2.3 to 5.3 |
 | 144,178 places minus 71,661 | 2.1 | 1.0 to 3.4 |
 | 144,178 places minus 35,755 | 6.0 | 4.1 to 7.8 |
@@ -741,7 +741,7 @@ The fifth check of the main paper (section 2.7) scored the trained models once o
 
 **Supplementary Table 28. The unused places.**
 
-| Models | Unused places: ranked first | Unused places: top-10 (95% interval) | The 155 unused places at least 25 km from every tuning place: top-10 | Draws of the study's test places: top-10 (range of 95% of draws) | Mean corr. on the unused places |
+| Models | Unused places: ranked first | Unused places: top-10 (95% interval) | The 155 unused places at least 25 km from every tuning place, ranked among those 155 only: top-10 (6.5% by chance) | Draws of the study's test places: top-10 (range of 95% of draws) | Mean corr. on the unused places |
 | :---- | :---- | :---- | :---- | :---- | :---- |
 | Bad views, radar to camera | 3.7% | 20.8% (14.0 to 29.5) | 30.5% | 19.4% (15.7 to 23.4) | 0.094 |
 | Good views, radar to camera | 25.8% | 66.4% (56.8 to 73.6) | 75.2% | 64.8% (60.7 to 69.0) | 0.310 |
@@ -755,7 +755,7 @@ The fifth check of the main paper (section 2.7) scored the trained models once o
 | 144,178 places: separately trained camera models against the radar anchor | 36.1% | 77.2% (71.5 to 81.8) | 82.6% | 71.5% (66.5 to 76.3) | 0.380 |
 | 144,178 places: network against the radar anchor | 57.2% | 86.6% (80.2 to 91.9) | 89.0% | 86.0% (82.2 to 90.2) | 0.585 |
 
-**Supplementary Table 29. Scores on the unused places.** The whitening and the rotation are those fitted on the study's tuning places. Intervals on the unused places resample their own blocks and the training runs.
+**Supplementary Table 29. Scores on the unused places.** The whitening and the rotation are those fitted on the study's tuning places. Intervals on the unused places resample their own blocks and the training runs. The fourth column ranks each place among the 155 places only, so the score expected by chance is 6.5%, against 3.6% among all 276, and its figures cannot be compared directly with those of the second column.
 
 | Difference in top-10 retrieval, in points | On the unused places (95% interval) | On draws of the study's test places (range of 95% of draws) |
 | :---- | :---- | :---- |
