@@ -1,12 +1,12 @@
 # Supplementary Information
 
-Draft of 20 December 2026. Not peer reviewed.
+Draft of 21 December 2026. Not peer reviewed.
 
 Graham Wallington and Jackie Lighten, Xeroth AI Limited, United Kingdom
 
 Supplementary Information for the paper “A test of the Platonic Representation Hypothesis on real views of the world: how far can separately trained radar and camera neural networks agree on what they see?”.
 
-This document accompanies the main paper. It gives the settings of every experiment, the results for every model that was trained and scored, every interval that was computed, and the complete results of the toy world. The main paper reports a selection of these values. All values are taken directly from the result files in the repository OpenXeroth/platonic-views-paper (the score file of 14 December 2026, the file for the unused places of 13 December 2026, the four files of the toy world, and the file of its repeat on a CPU of 19 December 2026). Terms are used as defined in the main paper. Top-10 retrieval is the percentage of test places for which the picture of the same place from the other model is ranked in the first ten of the 3,454 candidates in its pool (0.29% by chance), and the mean correlation runs from 0 for unrelated embeddings to 1 for embeddings that are identical up to a rotation. Intervals are 95% intervals from 2,000 resamples of the 48 blocks that hold the test places and of the training runs (main paper, section 2.7). Where a table gives a range over pairings, a pairing is one radar run scored against one camera run.
+This document accompanies the main paper. It gives the settings of every experiment, the results for every model that was trained and scored, every interval that was computed, and the complete results of the toy world. The main paper reports a selection of these values. All values are taken directly from the result files in the repository OpenXeroth/platonic-views-paper (the score file of 14 December 2026, the file for the unused places of 13 December 2026, the four files of the toy world, and the file of its repeat on a CPU of 19 December 2026). Terms are used as defined in the main paper. Top-10 retrieval is the percentage of test places for which the picture of the same place from the other model is ranked in the first ten of the 3,454 candidates in its pool (0.29% by chance), and the mean correlation is close to 0 for unrelated embeddings, is 1 for embeddings that are identical up to a rotation, and can in principle be negative. Intervals are 95% intervals from 2,000 resamples of the 48 blocks that hold the test places and of the training runs (main paper, section 2.7). Where a table gives a range over pairings, a pairing is one radar run scored against one camera run.
 
 ## Contents
 
@@ -158,7 +158,7 @@ The result files name each condition and model as the code does. Supplementary T
 
 ### 3. Models trained and scored
 
-The score file records every set of embeddings that was used to compute a figure: 811 sets, from 179 trained models, where a model scored at several saved points of its training contributes one set for each point. Supplementary Table 7 counts them by kind.
+The score file records every set of embeddings that was used to compute a figure: 811 sets, from 179 models, 6 of them untrained, where a model scored at several saved points of its training contributes one set for each point. Supplementary Table 7 counts them by kind.
 
 | Kind of model | Models | Saved points scored |
 | :---- | :---- | :---- |
@@ -278,7 +278,7 @@ Supplementary Table 11 lists all 38 matched-pair networks that were trained, wit
 
 **Supplementary Table 11. Every matched-pair network.** Linear map: top-10 retrieval through a linear map fitted on the tuning places in place of whitening and a rotation. Share: the proportion of the variance of the anchor's whitened embedding that the map reproduces on the test places. Mean corr.: mean correlation with the anchor model.
 
-Supplementary Table 12 gives the remaining measures for the same networks. The mean correlation with directions chosen on the test places themselves is the mean of the canonical correlations computed on the test places alone, and tends to overstate the population value because the directions are fitted to the places on which they are scored. It is not an upper limit on the mean correlation, which averages the correlation along each direction fitted on the tuning places separately: those directions are not uncorrelated with one another on the test places, so their average can exceed the test places' own canonical correlations, as it does in 12 of the 38 rows. The column is given to show that the conclusions do not depend on where the directions are fitted.
+Supplementary Table 12 gives the remaining measures for the same networks. The mean correlation with directions chosen on the test places themselves is the mean of the canonical correlations computed on the test places alone, and tends to overstate the population value because the directions are fitted to the places on which they are scored. It is not an upper limit on the mean correlation, which averages the correlation along each direction fitted on the tuning places separately: those directions are not uncorrelated with one another on the test places, so their average can exceed the test places' own canonical correlations, as it does in 13 of the 38 rows (12 at the precision shown). The column is given to show that the conclusions do not depend on where the directions are fitted.
 
 | Input | Anchor model | Places | Date of anchor | Version | Mean corr. | Mean corr. with directions chosen on the test places | Ranked first among 100 nearest | In the first ten among 100 nearest |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -716,7 +716,7 @@ Supplementary Table 23 describes the test places and the scoring. Supplementary 
 | Separately trained radar models against the camera anchor | 57.6% |
 | Network against the camera anchor | 68.8% |
 
-**Supplementary Table 27. Retrieval among ten candidates that all lie within 25 km.** Each place with its nine nearest test places, for the 2,743 places in 21 blocks whose nine nearest all lie within 25 km. The score expected by chance is 10%.
+**Supplementary Table 27. Retrieval among each place and its nine nearest places, all within 25 km of it.** Each place with its nine nearest test places, for the 2,743 places in 21 blocks whose nine nearest all lie within 25 km. The score expected by chance is 10%.
 
 ### 11. Places that had played no part in the study
 
@@ -755,7 +755,7 @@ The fifth check of the main paper (section 2.7) scored the trained models once o
 | 144,178 places: separately trained camera models against the radar anchor | 36.1% | 77.2% (71.5 to 81.8) | 82.6% | 71.5% (66.5 to 76.3) | 0.380 |
 | 144,178 places: network against the radar anchor | 57.2% | 86.6% (80.2 to 91.9) | 89.0% | 86.0% (82.2 to 90.2) | 0.585 |
 
-**Supplementary Table 29. Scores on the unused places.** The whitening and the rotation are those fitted on the study's tuning places. Intervals on the unused places resample their own blocks and the training runs. The fourth column ranks each place among the 155 places only, so the score expected by chance is 6.5%, against 3.6% among all 276, and its figures cannot be compared directly with those of the second column.
+**Supplementary Table 29. Scores on the unused places.** The whitening and the rotation are those fitted on the study's tuning places. Intervals on the unused places resample their own blocks and the training runs. The fourth column ranks each place among the 155 places only, so the score expected by chance is 6.5%, against 3.6% among all 276, and its figures cannot be compared directly with those of the third column.
 
 | Difference in top-10 retrieval, in points | On the unused places (95% interval) | On draws of the study's test places (range of 95% of draws) |
 | :---- | :---- | :---- |
@@ -782,7 +782,7 @@ Supplementary Table 31 gives the correlations between the two views of a trainin
 
 **Supplementary Table 31. The exact solution of the toy world: correlations along its best directions.** The first 40 directions of each view.
 
-Supplementary Table 32 gives, for every model trained on the left view, how closely it matches the exact best solution of its training problem.
+Supplementary Table 32 gives, for every model trained on the left view, how closely it matches the exact best solution of the whitened objective for its view.
 
 | Objective | Outputs | Design | Steps | Run | Mean canonical correlation with the exact solution | Directions above 0.9 |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
