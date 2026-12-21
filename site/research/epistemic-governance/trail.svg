@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" width="520" height="350" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Two possible routes from the last paw print</title>
+<desc id="map-desc">The trail crosses sand at A before the routes diverge. The upper route crosses sand at B near trees. The lower one crosses rock at C on the way to water.</desc>
+<defs>
+  <linearGradient id="ground" x2=".85" y2="1">
+    <stop stop-color="#f7f1df"/><stop offset="1" stop-color="#eee3c9"/>
+  </linearGradient>
+  <pattern id="sand" width="57" height="48" patternUnits="userSpaceOnUse">
+    <path stroke="#a48757" stroke-width="1.4" stroke-linecap="round" opacity=".3" d="M12 7h.1M5 29h.2M16 26h.3M50 35h.1M36 2h.2M44 18h.2M32 40h.1M21 43h.1"/>
+    <path stroke="#fff" stroke-width="1.8" opacity=".5" d="M16 6h1.2M51 14h2M29 34h2M26 23h2M1 44h2"/>
+  </pattern>
+  <g id="bush">
+    <path d="M-10 -9Q-8 -17 0 -13Q10 -17 12 -7Q20 -2 14 6Q16 16 6 16Q0 24 -6 16Q-17 15 -15 6Q-22 0 -15 -6Z" fill="#bcae86" transform="translate(3 4)" opacity=".48"/>
+    <path d="M-10 -9Q-8 -17 0 -13Q10 -17 12 -7Q20 -2 14 6Q16 16 6 16Q0 24 -6 16Q-17 15 -15 6Q-22 0 -15 -6Z" fill="#92a16f" stroke="#60764c"/>
+    <path d="M-14 6Q-7 10 -3 3Q5 7 10 0L13 -6Q20 0 13 7Q14 16 6 15Q1 23 -5 15Q-14 15 -14 6Z" fill="#647c56"/>
+    <path d="M-9 -6Q-6 -12 0 -9M-11 0l4 -1M3 -5l4 3" fill="none" stroke="#c8cd95" stroke-width="2"/>
+  </g>
+  <g id="grove">
+    <use href="#bush" transform="translate(-21 5) scale(.75)"/><use href="#bush" transform="translate(17 -9) scale(1.1)"/>
+    <use href="#bush" transform="translate(-3 -13) scale(.72)"/><use href="#bush" transform="translate(2 8) scale(.93)"/>
+    <use href="#bush" transform="translate(29 15) scale(.47)"/><use href="#bush" transform="translate(-17 25) scale(.36)"/>
+  </g>
+  <g id="grass" fill="none" stroke="#968f55" stroke-linecap="round" stroke-width="1.3"><path d="M0 0l-4 -5m6 4l-1 -7M4 -1l4 -4M12 6l-1 -4m3 4l3 -3"/></g>
+  <g id="paw" fill="#433421">
+    <path d="M-7 5C-8 1 -6 2 -5 -2Q-5 -7 0 -6Q5 -7 5 -2C6 2 8 1 7 5C7 8 4 5 2 7Q0 9 -2 7C-4 5 -6 8 -7 5Z"/>
+    <ellipse cx="-8.3" cy="-5.9" rx="2.55" ry="3.8" transform="rotate(-30 -8.3 -5.9)"/>
+    <ellipse cx="-3.5" cy="-11" rx="2.7" ry="4"/><ellipse cx="3" cy="-10.6" rx="2.65" ry="4"/>
+    <ellipse cx="8.4" cy="-5.7" rx="2.4" ry="3.5" transform="rotate(28 8.4 -5.7)"/>
+  </g>
+  <path id="dune" d="M-25 130C67 137 44 41 152 56S227 115 300 -9"/>
+  <path id="hills" d="M105 375C95 282 225 330 244 252S242 205 305 182S403 230 541 147"/>
+</defs>
+<path fill="url(#ground)" d="M0 0h520v350H0z"/>
+<path fill="#ead3a8" opacity=".63" d="M0 136C94 124 54 44 157 58S223 115 310 0H0Z"/>
+<path fill="#e7d4ab" opacity=".57" d="M130 368C156 317 241 328 262 270S285 226 338 220S453 264 520 184V350Z"/>
+<g fill="none" stroke="#b9a174" stroke-width="1" opacity=".52">
+  <use href="#dune"/><use href="#dune" y="-14"/><use href="#dune" y="-28"/><use href="#dune" y="-42"/><use href="#dune" y="-56"/>
+  <use href="#hills"/><use href="#hills" x="6" y="14"/><use href="#hills" x="12" y="28"/><use href="#hills" x="18" y="42"/><use href="#hills" x="24" y="56"/><use href="#hills" x="30" y="70"/>
+</g>
+<path fill="#fdf8e9" d="M265 137C316 72 262 28 350 22Q385 14 392 64Q388 125 291 158Z" opacity=".82"/>
+<path fill="url(#sand)" d="M0 0h520v350H0z"/>
+<path fill="#a8c9c4" stroke="#629994" stroke-width="1.6" d="M430 350Q405 313 440 277C458 250 436 231 471 229Q512 220 528 251V350Z"/>
+<path d="M444 349Q416 317 451 282C467 263 446 233 483 238Q511 239 522 263M464 350C435 314 470 297 474 274Q476 244 530 277M490 350Q453 300 493 296Q514 293 524 303" fill="none" stroke="#e5f1e8" stroke-width="1.5"/>
+<g stroke="#aa9c84" stroke-width="1.25" fill="#d2c7af">
+ <path d="M293 267l3 -41 27 -12 32 9 -15 35 -25 14Z"/><path d="M323 277l36 -48 22 8 12 32 -28 14Z"/><path d="M362 217l8 -20 32 10 -4 23Z"/><path d="M274 248l-7 14 22 17 1 -29Z"/><path d="M398 267l-5 15 14 8 10 -15Z"/>
+</g>
+<g fill="#96896d" opacity=".5"><path d="M293 267l22 5 25 -14 15 -35 -22 29 -23 8Z"/><path d="M362 217l36 13 4 -23 -11 16Z"/><path d="M323 277l42 6 28 -14 -12 -32 2 28 -27 11Z"/></g>
+<use href="#grove" transform="translate(443 61) scale(1.35)"/><use href="#grove" transform="translate(502 35) rotate(-35) scale(.85)"/>
+<use href="#bush" transform="translate(402 92) scale(.78)"/><use href="#bush" transform="translate(386 34) scale(.47)"/>
+<use href="#grove" transform="translate(34 27) scale(.93)"/><use href="#bush" transform="translate(83 16) scale(.52)"/>
+<use href="#grove" transform="translate(150 335) scale(.9)"/><use href="#bush" transform="translate(106 309) scale(.65)"/>
+<g><use href="#grass" x="68" y="138"/><use href="#grass" x="157" y="96"/><use href="#grass" x="228" y="114"/>
+ <use href="#grass" x="272" y="56"/><use href="#grass" x="356" y="133"/><use href="#grass" x="410" y="189"/><use href="#grass" x="378" y="320"/><use href="#grass" x="95" y="262"/><use href="#grass" x="191" y="255"/><use href="#grass" x="245" y="304"/><use href="#grass" x="42" y="302"/><use href="#grass" x="417" y="279"/></g>
+<use href="#paw" transform="translate(8 254) rotate(55)"/><use href="#paw" transform="translate(40 246) rotate(51) scale(.94)"/><use href="#paw" transform="translate(50 211) rotate(55) scale(.89)"/><use href="#paw" transform="translate(89 207) rotate(66) scale(.91)"/><use href="#paw" transform="translate(114 182) rotate(72) scale(.91)"/>
+<g fill="none" stroke-linecap="round" stroke-width="3.8">
+  <path d="M137 178Q186 163 238 171" stroke="#433421" stroke-dasharray="1 8"/>
+  <path d="M238 171C276 157 278 75 405 64" stroke="#1d624c" stroke-dasharray="10 8"/>
+  <path d="M238 171C308 179 301 261 437 290" stroke="#9b452b" stroke-dasharray="3 8"/>
+</g>
+<g fill="#263b2b" font-family="system-ui,sans-serif" font-size="18" font-weight="600" style="paint-order:stroke;stroke:#f7f1df;stroke-width:5px;stroke-linejoin:round">
+ <text x="431" y="126">Trees</text><text x="448" y="212">Water</text>
+ <text x="111" y="144" text-anchor="middle">Last print</text>
+ <text x="335" y="43" text-anchor="middle">Soft sand</text>
+ <text x="335" y="305" text-anchor="middle">Rock</text>
+</g>
+<path d="M112 151l2 12" stroke="#433421" stroke-width="1.3"/>
+</svg>
