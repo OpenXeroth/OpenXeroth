@@ -1,0 +1,61 @@
+<div class="subhero">
+  <div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/research/">Research</a> / Tarzan</div>
+  <div class="eyebrow">Tarzan research · Author review draft</div>
+  <h1>When can a model<br><em>replace a measurement?</em></h1>
+  <p class="lead">A model can suggest what to measure next long before its predictions are trustworthy. We tested when following that suggestion saves experiments, when an answer deserves approval and when the available measurements cannot settle the question.</p>
+  <p class="fine">By Graham Wallington and Jackie Lighten, Xeroth AI Limited · <time datetime="2026-12-21">21 December 2026</time> · Under author review. This draft has not been submitted to arXiv or peer reviewed.</p>
+  <div class="actions"><a class="button" href="main.pdf">Read the draft PDF ↗</a><a class="button secondary" href="https://github.com/OpenXeroth/tarzan-epistemic-governance">GitHub repository ↗</a><a class="link" href="#citation">Cite the draft ↓</a></div>
+</div>
+<div class="stats pv-stats">
+  <div class="stat"><span class="big-number">3.24</span><small>fewer experiments on average to first correct approval for minimax lookahead vs global variance on resolvable questions with strong nuisance</small></div>
+  <div class="stat"><span class="big-number">256/256</span><small>hidden cases where each targeted policy proved the available measurements could not settle the question</small></div>
+  <div class="stat"><span class="big-number">27.8%</span><small>of approved predictions were wrong after a change in how the aluminium was loaded</small></div>
+</div>
+<article class="article">
+  <h2>What failed and where the claims stop</h2>
+  <div class="pv-question"><strong>The main test failed.</strong> Neither targeted strategy beat both the policy that accepted every forecast and the policy that committed early to a single model family on the required combination of speed and correct approvals. Those alternatives also made more mistakes.</div>
+  <p>The clearest gains appeared when we held the approval rule fixed and changed how the next experiment was chosen. The controlled tests used known sensor noise, a specified set of possible models and a separate background signal. Real laboratory records show why a claim based on those assumptions may fail elsewhere.</p>
+  <p>We report <strong>useful coverage</strong>, the share of all requests answered correctly and approved, alongside <strong>silent risk</strong>, the share of approved answers that were wrong. A model can improve one by sacrificing the other.</p>
+  <h2>Why keep a model that failed a check?</h2>
+  <p>Imagine a sequence of devices where one device changes the output of another. If each model must pass a noisy test before the next can even be considered, one unlucky check can break the chain.</p>
+  <p>We let tentative models propose later steps and fitted related measurements together. A separate check was still required before any reading could be skipped. This helped when we supplied the possible transformations in advance. Recovering a missing transformation is a harder problem.</p>
+  <figure class="chart-figure"><a href="fig1.svg"><img style="display:block;width:100%;height:auto" src="fig1.svg" alt="Joint refitting recovered more predictions at high noise. Tree search used fewer estimated operations at large library sizes." loading="lazy"></a><figcaption>Recovery includes withheld answers. Error is measured among approvals. The search comparison spreads the cost of building the index over later uses. Select any chart to enlarge it.</figcaption></figure>
+  <h2>Agreement can hide a shared error</h2>
+  <p>A model can pass every check on familiar inputs and fail at a new temperature or amplitude. Reserving measurements for more checks also leaves fewer to fit the model. Both effects matter when data are scarce.</p>
+  <p>We tried a flexible model as a challenger. On the hydraulic tanks it performed worse on the check data, so the alarm stayed quiet. Only one structural candidate passed. Its disagreement with the survivors was necessarily zero, yet the candidate was often wrong.</p>
+  <figure class="chart-figure"><a href="fig2.svg"><img style="display:block;width:100%;height:auto" src="fig2.svg" alt="Errors among approvals on unknown transformations and useful coverage across laboratory records." loading="lazy"></a><figcaption>On the left, unfamiliar test functions changed between studies. On the right, E used a local check in an earlier study, A fitted all available data and T reserved part for checking.</figcaption></figure>
+  <h2>Where is the safest prediction?</h2>
+  <p>Several explanations can fit the measurements. Choose the centre of the smallest ball that includes all their predictions. The distance to its edge tells us how far the centre could be from any prediction we kept. This is the minimax rule.</p>
+  <p>On the highest-temperature aluminium test, it reached <strong>100.0% useful coverage</strong> with 0.0% silent risk. In plane strain, a different way of loading the material, the same rule approved many wrong forecasts. The ball can only enclose the alternatives represented in the model bank.</p>
+  <figure class="chart-figure"><a href="fig3.svg"><img style="display:block;width:100%;height:auto" src="fig3.svg" alt="Useful coverage improved for aluminium. Two plausible response curves diverge at the highest optical dose." loading="lazy"></a><figcaption>Two fits to optical measurements disagree by more than twice the allowed error at the target. No single answer can satisfy both. A new measurement might still tell them apart.</figcaption></figure>
+  <h2>What would settle the question?</h2>
+  <p>Suppose a sensor has a reference channel that varies far more than the signal you care about. A policy seeking the largest variation could spend its time measuring that channel. A different policy finds the two plausible models furthest apart on the requested answer and asks where their readings would differ most. We call this the <strong>witness pair</strong>.</p>
+  <p>Another policy, minimax lookahead, considers how much ambiguity could remain after the next measurement. Under strong background variation, on questions that the available experiments could resolve, it improved useful coverage by <strong>36.89 percentage points</strong> over global variance and by <strong>22.05 points</strong> over passive sampling. It saved 3.24 and 1.93 experiments respectively. All three used the same approval rule.</p>
+  <figure class="chart-figure"><a href="fig4.svg"><img style="display:block;width:100%;height:auto" src="fig4.svg" alt="Targeted policies reached first correct approval earlier than global variance, whose first choice was dominated by the reference channel." loading="lazy"></a><figcaption>Time includes the initial measurements. Cases unresolved at the last step count as one step beyond the budget. The right panel shows the share of predicted variation attributable to the reference signal.</figcaption></figure>
+  <p>Both targeted policies observed 0.0% silent risk in the controlled study. For every hidden case, each exhibited two feasible models that would give identical readings at every reachable setting, yet required incompatible target answers. This proof depends on the specified instruments and models.</p>
+  <h2>Why one apparent advantage disappeared</h2>
+  <p>A competing strategy estimates the expected reduction in uncertainty about the answer. Its original numerical approximation, called cubature, created an artificial connection between the target and the reference channel. We checked a factorised approximation with more points on fresh cases, separately locked after the primary study.</p>
+  <p>Useful coverage under strong nuisance was 80.82% for the factorised rule, 80.82% for the witness pair and 80.90% for minimax lookahead. We found no clear advantage in sample efficiency over this comparison. The witness pair was the simplest of the three and used the least processor time.</p>
+  <figure class="chart-figure"><a href="fig5.svg"><img style="display:block;width:100%;height:auto" src="fig5.svg" alt="The witness pair and factorised goal-oriented policy achieved similar coverage at different processor costs." loading="lazy"></a><figcaption>The chart compares strong-nuisance coverage with CPU time across both nuisance levels. On the study hardware the factorised method used 102.75 seconds, the pair 20.16 and minimax 23.29.</figcaption></figure>
+  <h2 id="citation">Paper, code and citation</h2>
+  <p><a href="main.pdf"><strong>Separating Exploration from Reliance: Epistemic Governance, Extrapolation Limits, and Target-Directed Identifiability in Automated Scientific Modeling</strong></a></p>
+  <p>The <a href="https://github.com/OpenXeroth/tarzan-epistemic-governance">research repository</a> contains the audit code and results. The locks are local integrity records without an external timestamp. A numerical fallback was documented before the completed primary run was scored. Processor times are separate from the byte comparisons.</p>
+  <details><summary>Show the WP16 SHA-256 records</summary>
+    <dl style="overflow-wrap:anywhere;font-size:0.86em">
+      <dt>Amended primary lock</dt><dd>284e65d88d25d0249dd903f81cbbc2e9520e9f1e4bfaf9379c63da2cd09a658c</dd>
+      <dt>Primary numerical manifest</dt><dd>b29287bd74f9afa0bb082c3a9256542ecc6d0fa73343b2bc103c485627ba7b68</dd>
+      <dt>Sensitivity lock</dt><dd>32882ac1a1f38aadfd1782e896fa7bd160b0dcdc32527a07ef7646aed658e16d</dd>
+      <dt>Sensitivity numerical manifest</dt><dd>2060a7f8be7e2888d6d51e83cd1544342d036459be82ab94636232808b916ead</dd>
+    </dl>
+  </details>
+  <pre id="tarzan-bibtex" style="padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:var(--pale)">@misc{wallington2026tarzan,
+  author = {Wallington, Graham and Lighten, Jackie},
+  title = {Separating Exploration from Reliance: Epistemic Governance, Extrapolation Limits, and Target-Directed Identifiability in Automated Scientific Modeling},
+  year = {2026},
+  howpublished = {Xeroth AI Limited},
+  note = {Author draft},
+  url = {https://open.xeroth.ai/research/tarzan-epistemic-governance/}
+}</pre>
+  <button type="button" class="button" id="tarzan-copy" hidden>Copy BibTeX</button>
+  <span id="tarzan-citation-status" role="status" aria-live="polite"></span>
+</article>
