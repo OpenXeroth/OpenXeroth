@@ -1,4 +1,4 @@
-/* Scoped to the illustrated guide. The paper and its figures are served unchanged. */
+/* Styles scoped to the illustrated research guide. */
 .eg {
   --pine:#25553f;
   --clay:#92452b;
@@ -42,7 +42,7 @@
 .eg-trail p {font-size:16px;line-height:1.5;margin:0}
 .eg-trail p+p {margin-top:8px}
 .eg-trail .eg-responses {color:var(--ink)}
-.eg-trail.is-ready figcaption {min-height:150px}
+.eg-trail.is-ready figcaption {min-height:124px}
 .eg-trail.is-ready .eg-responses p {margin:0}
 .eg-grid {display:grid;grid-template-columns:212px minmax(0,760px);gap:clamp(45px,6.6vw,98px);border-top:1px solid var(--line);padding-top:56px;align-items:start}
 .eg-nav {position:sticky;top:28px;display:flex;flex-direction:column;gap:0}
@@ -51,7 +51,7 @@
 .eg-nav a:hover,.eg-nav a[aria-current] {color:var(--pine);text-decoration:underline;text-decoration-thickness:1.5px}
 .eg-story {min-width:0}
 .eg-story section {scroll-margin-top:0}
-.eg-story section+section {border-top:1px solid var(--line);margin-top:54px;padding-top:50px}
+.eg-story section+section {border-top:1px solid var(--line);margin-top:42px;padding-top:38px}
 .eg-story h2 {font-size:clamp(36px,3.6vw,48px);line-height:1.08;letter-spacing:-.03em;margin:12px 0 22px}
 .eg-story p,.eg-story dd {font-size:18px;line-height:1.72;text-wrap:pretty}
 .eg-story h3 {font-size:22px;letter-spacing:-.02em;font-weight:600;margin:35px 0 12px}
@@ -128,12 +128,14 @@
 .eg-advances {counter-reset:advance;list-style:none;padding:0;margin:18px 0 28px}
 .eg-advances li {counter-increment:advance;position:relative;border-top:1px solid var(--line);padding:23px 0 10px 62px}
 .eg-advances li::before {content:"0" counter(advance);position:absolute;left:0;top:24px;font:normal 32px/1 var(--serif);color:var(--clay)}
-.eg-advances h4 {color:var(--pine);font-size:21px;font-weight:600;line-height:1.35;letter-spacing:-.018em;margin:0 0 9px}
+.eg-advances li {scroll-margin-top:15px}
+.eg-advances h3 {color:var(--pine);font-size:21px;font-weight:600;line-height:1.35;letter-spacing:-.018em;margin:0 0 9px}
 .eg-advances p {font-size:17px;line-height:1.63;margin-bottom:14px}
 .eg-nav a[href="#contribution"] {font-weight:650;color:var(--pine)}
+.eg-story details + h3 {margin-top:30px}
 .eg-story #sensitivity {scroll-margin-top:28px}
 .eg-story details {border-bottom:1px solid var(--line);padding:16px 0;font-size:16px}
-.eg-story details:first-of-type {border-top:1px solid var(--line);margin-top:28px}
+.eg-story details:first-of-type {border-top:1px solid var(--line);margin-top:18px}
 .eg-story summary {cursor:pointer;color:var(--pine);font-weight:650;line-height:1.55}
 .eg-story summary::marker {color:var(--clay)}
 .eg-story summary:focus-visible {outline:2px solid var(--pine);outline-offset:3px}
@@ -172,7 +174,7 @@
   .eg-hero h1 {font-size:clamp(36px,9.9vw,51px);margin:14px 0 18px}
   .eg-hero .lead {font-size:19px}
   .eg-trail figcaption {padding:14px 16px}
-  .eg-trail.is-ready figcaption {min-height:178px}
+  .eg-trail.is-ready figcaption {min-height:145px}
   .eg-trail p,.eg-note p,.eg-figure p {font-size:16px}
   .eg-points button {height:35px;width:35px;font-size:14px}
   .eg-story p:not([class]) {font-size:17px;line-height:1.65}
@@ -193,7 +195,7 @@
   .eg-rulers {grid-template-columns:1fr;gap:18px}
   .eg-advances li {padding-left:0}
   .eg-advances li::before {font-size:25px;top:24px}
-  .eg-advances h4 {font-size:19px;padding-left:40px}
+  .eg-advances h3 {font-size:19px;padding-left:40px}
   .eg-thesis {padding:22px 20px}
   .eg-thesis h2 {font-size:29px}
   .eg-thesis p {font-size:16px}
