@@ -193,9 +193,9 @@ hosana_story = """
 practice_scene = (ROOT/'assets/gowrie.svg').read_text().replace('0 0 960 400','160 20 640 360')
 practice = f"""
 <section id="practice" aria-label="Practise camera controls">
-<div class="eyebrow">Supervised trial · Practice view</div>
+<div class="eyebrow">Practice view</div>
 <h2>Try framing a waterbuck</h2>
-<p>These three controls are available to zoomies for supervised testing on DjumaCam. Anyone can practise here using the illustration. Your gestures stay in this browser and leave the live camera untouched.</p>
+<p>Zoomies use these gestures directly on the live picture in the <a href="https://cam.djuma.com/">zoomie dashboard</a>. Try them on the illustration below. It leaves DjumaCam untouched.</p>
 <div class="practice-grid">
 <div class="practice-view">{practice_scene}<div class="boundary" hidden></div><div class="selection" hidden></div><span class="pin" hidden></span></div>
 <div class="practice-guide">
@@ -204,10 +204,9 @@ practice = f"""
 <p><strong>Double-click to follow</strong>Double-click or double-tap the waterbuck’s head. Watch the dot. The camera holds until the dot leaves the middle box.</p>
 </div></div>
 <div class="practice-tools"><button type="button" data-action="reset">Reset view</button>
-<button type="button" data-action="follow">Follow the head</button>
 <button type="button" data-action="stop">Stop</button>
 <output aria-live="polite">Ready to practise</output></div>
-<p class="fine">During an arranged live trial, take control on the <a href="https://cam.djuma.com/">zoomie dashboard</a> and choose <strong>Try Hosana</strong>. Use Stop, Escape or manual movement to take over. If the detail disappears, select it again. Choose Exit trial to return to ordinary controls.</p>
+<p class="fine">To stop following, move the camera yourself, press Escape or use Stop. If Hosana loses sight of the detail, double-click it again.</p>
 </section>
 """
 for slug, name, summary, content in NATURECAM_COMPONENTS:

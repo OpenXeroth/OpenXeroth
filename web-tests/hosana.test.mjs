@@ -32,14 +32,15 @@ test('NatureCam links to the example and loads the controls only on the Hosana p
 test('practice is local, offers a reset and shows how to regain live control',()=>{
   const page=readFileSync(new URL('../site/naturecam/hosana/index.html',import.meta.url),'utf8');
   const code=readFileSync(new URL('../site/assets/hosana.js',import.meta.url),'utf8');
-  for(const label of ["Click to point","Draw to frame","Double-click to follow","Reset view","Exit trial"])assert.ok(page.includes(label));
+  for(const label of ["Click to point","Draw to frame","Double-click to follow","Reset view","press Escape"])assert.ok(page.includes(label));
+  assert.doesNotMatch(page+code,/trial|supervised|try hosana|data-action=.?.?follow|follow the head/i);
   assert.doesNotMatch(code,/fetch\(|WebSocket|\/api\//);
 });
 
 test('Hosana connects the Djuma story to current controls and keeps old links working',()=>{
   const read = file => readFileSync(new URL('../site/' + file, import.meta.url),'utf8');
   const page = read('naturecam/hosana/index.html');
-  for(const text of ['Karula','Xongile','Little Chief','8Li8_wpTt0A','africageographic.com/?p=149869','Try Hosana','Give Hosana control','watching Gowrie Dam, just as DjumaCam does','supervised testing'])
+  for(const text of ['Karula','Xongile','Little Chief','8Li8_wpTt0A','africageographic.com/?p=149869','Give Hosana control','watching Gowrie Dam, just as DjumaCam does','directly on the live picture'])
     assert.ok(page.includes(text),text);
   assert.doesNotMatch(page,/what comes next|our plan is|spatial module|re-identification|scriptwriter|narrator|species game|hosana\/species/i);
   assert.ok(page.includes('rel="canonical" href="https://open.xeroth.ai/naturecam/hosana/"'));

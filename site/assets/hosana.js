@@ -221,7 +221,6 @@ function practice(root) {
   el.onpointercancel=()=>stop('Stopped');
   get('[data-action=reset]').onclick=()=>{[x,y,w]=initial;offset=0;stop('Ready to practise');};
   get('[data-action=stop]').onclick=()=>stop('Stopped');
-  get('[data-action=follow]').onclick=()=>{[x,y,w]=initial;offset=0;follow(530,219);};
   document.addEventListener('keydown',e=>{if(e.key==='Escape')stop('Stopped');});
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('Paused');});
   draw();
