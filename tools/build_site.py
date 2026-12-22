@@ -186,9 +186,9 @@ def read_article(folder):
 
 # Papers have hand-written guide pages above. Articles are every folder in research/articles/.
 PAPERS = [
-    {'path': '/research/platonic-views/', 'kind': 'Research · draft paper, to be posted on arXiv', 'date': '2026-12-21',
+    {'path': '/research/platonic-views/', 'kind': 'Research · preprint, DOI 10.5281/zenodo.25522151', 'date': '2026-12-21',
      'title': 'Platonic Views: do separate AI models learn the same picture of the world?',
-     'summary': 'The Platonic Representation Hypothesis, world models and why they differ from chatbots, the recent theorem, and our own measurements: a radar model and a camera model trained apart find the same place eight times as often when each learned from two dates of a place, and a network trained on matched pairs scores about twice as high against the same finished models. With the full draft of the paper.'},
+     'summary': 'The Platonic Representation Hypothesis, world models and why they differ from chatbots, the recent theorem, and our own measurements: a radar model and a camera model trained apart find the same place eight times as often when each learned from two dates of a place, and a network trained on matched pairs scores about twice as high against the same finished models. With the full paper.'},
     {'path': '/research/acoustic-re-id-research/', 'kind': 'Paper · bioRxiv preprint, not peer reviewed', 'date': '2026-10-09',
      'title': 'Can AI be used to identify individual animals accurately?',
      'summary': 'How recording conditions and the way recordings are divided for testing inflate the accuracy of AI that recognises individual animals from their calls, tested across nine species and 13 datasets. Plain-English guide, paper, code and evidence.'},
@@ -301,9 +301,9 @@ def paper_page(name, path, kind, description, links):
     body = body.replace('](figures/', '](/research/platonic-views/figures/')
     page(path, title, description,
          f'<div class="subhero"><div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/research/">Research</a> / <a href="/research/platonic-views/">Platonic Views</a> / {kind}</div>'
-         f'<div class="eyebrow">{kind} · draft</div><h1 class="paper-title">{escape(title)}</h1>'
+         f'<div class="eyebrow">{kind} · preprint</div><h1 class="paper-title">{escape(title)}</h1>'
          f'<p class="fine">{escape(authors)}</p>'
-         f'<div class="notice">This is the authors’ draft. It has not been posted on arXiv and has not been peer reviewed. {links}</div></div>'
+         f'<div class="notice">Preprint published on Zenodo, DOI <a href="https://doi.org/10.5281/zenodo.25522151">10.5281/zenodo.25522151</a>. {links}</div></div>'
          f'<article class="article paper">{markdown_html(body)}</article>', 'Research')
     (ROOT / 'research' / 'platonic-views' / f'{name}.md').write_text(text)
 
