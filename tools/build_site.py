@@ -154,12 +154,6 @@ page('/research/acoustic-re-id-research/','Can AI be used to identify individual
 <section class="section prose"><div class="eyebrow">The study at a glance</div><h2>Four checks, with their limits.</h2><figure><a href="/papers/graphical-abstract-v10.pdf"><img src="/assets/graphical-abstract-v10.png" alt="Study summary: random clip splits raise measured accuracy; background predicts assigned identity; timing limits shared-recording tests; open-set results depend on scoring and calibration." width="3200" height="1800" style="display:block;width:100%;height:auto"></a><figcaption><a href="/papers/graphical-abstract-v10.pdf">Download the illustrated summary · PDF</a>. Read <a href="{repo}/tree/main/docs/review-sensitivity">the complete follow-up results and limitations</a>.</figcaption></figure><p>One further limitation remains: the added-background experiment used a single fixed assignment of background donors. Testing several donor assignments would be a separate robustness experiment.</p></section>
 <section class="section"><div class="feature"><div><div class="eyebrow">Why it matters</div><h2>Better tests.<br>More trustworthy tools.</h2></div><div><p>We found no neural network that won on every dataset. Choosing a different internal layer also changed the rankings. The useful lesson is to test the entire recognition process against the conditions it will actually face.</p><p>For NatureCam and Hosana, that means treating individual identity as a claim to validate. Today’s BirdNET-Cloud detections at Djuma are species suggestions. They do not establish how many individual birds are present.</p><div class="notice">The study uses existing published datasets. It does not use Djuma Cam audio as a benchmark or demonstrate a working individual bird recogniser at Djuma.</div></div></div></section>
 <section class="section"><div class="eyebrow">Read the paper. Inspect the methods.</div><h2>The work is here to explore.</h2><div class="paper-box"><span class="tag">bioRxiv preprint · Version 1</span><h3 style="margin-top:20px">Recording context and data splitting can inflate acoustic re-identification accuracy across species and studies</h3><p>Graham Wallington &amp; Jackie Lighten · Xeroth AI Limited</p><div class="actions"><a class="button" href="{preprint}">Read on bioRxiv ↗</a><a class="button secondary" href="/papers/acoustic-re-id-v10.pdf">Author manuscript · PDF ↓</a><a class="button secondary" href="/papers/supporting-information-v10.pdf">Supporting information · PDF ↓</a></div><p style="margin-top:22px">This paper is now available as a bioRxiv preprint. It has not been peer reviewed. Preprint DOI: <a href="{preprint_doi}">10.64898/2026.10.08.757537</a>. The verification audit reproduced the reported error rates and checked all 224 original result files against their archive copies. The review follow-up adds 194 independently archived outputs covering matched splits, alternative scoring, calibration size and timing controls. Software and a separate evidence bundle are archived with permanent DOI links. Recordings, model weights and real identity annotations remain subject to their original publishers’ terms.</p><p>The paper and original evidence documentation use <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>: share and adapt with credit for non-commercial use. The software retains its Apache 2.0 licence. Xeroth AI Limited funded the research; both authors are company officers and shareholders.</p></div><div class="grid3" style="margin-top:22px"><article class="card"><h3>Source code</h3><p>Analysis methods, model adapters, controls and software tests.</p><a class="link" href="{repo}">Open the public repository ↗</a><br><a class="link" href="https://doi.org/10.5281/zenodo.23167850">Archived software · DOI ↗</a></article><article class="card"><h3>Datasets &amp; models</h3><p>Original publishers, model registries and their separate licence terms.</p><a class="link" href="{repo}/blob/main/docs/datasets.md">Find the datasets ↗</a><br><a class="link" href="{repo}/blob/main/docs/models.md">Find the models ↗</a></article><article class="card"><h3>Reproducibility</h3><p>How to verify the software, source provenance and what a numerical rerun still requires.</p><a class="link" href="{repo}/blob/main/docs/reproduction.md">Read the reproduction guide ↗</a><br><a class="link" href="https://doi.org/10.5281/zenodo.23174588">Evidence bundle · DOI ↗</a></article></div></section>''','Research')
-page('/research/epistemic-governance/', 'Separating Exploration from Reliance',
-     'What human tracking can teach AI about choosing an experiment and knowing when a model can replace a measurement.',
-     (Path(__file__).resolve().parents[1] / 'research' / 'epistemic-governance' / 'page.html').read_text(), 'Research',
-     extra_css='<link rel="stylesheet" href="/research/epistemic-governance/guide.css">',
-     extra_script='<script type="module" src="/research/epistemic-governance/citation.js"></script><script type="module" src="/research/epistemic-governance/guide.js"></script>')
-
 page('/research/platonic-views/', 'Platonic Views: do separate AI models learn the same picture of the world?',
      'Plain-English guide to the Platonic Representation Hypothesis, world models and our research on how far a radar model and a camera model, trained apart, come to agree.',
      (Path(__file__).resolve().parents[1] / 'research' / 'platonic-views' / 'page.html').read_text(), 'Research')
@@ -199,18 +193,7 @@ PAPERS = [
      'title': 'Can AI be used to identify individual animals accurately?',
      'summary': 'How recording conditions and the way recordings are divided for testing inflate the accuracy of AI that recognises individual animals from their calls, tested across nine species and 13 datasets. Plain-English guide, paper, code and evidence.'},
 ]
-# Use the shared article layout for the illustrated account of the battery study.
-BATTERY_ARTICLE = {
-    'path': '/research/passive-impedance-certification/', 'kind': 'Article', 'date': '2026-12-22',
-    'title': 'How we check scientific claims made with AI',
-    'author': 'Graham Wallington and Jackie Lighten',
-    'summary': 'How we used language models to design battery experiments and checked their work with hidden measurements, fixed scoring rules and a record of each decision.',
-    'lead': 'A large language model (LLM) can change a correct answer to a wrong one when you tell it what you think.',
-    'html': (ARTICLES.parent / 'passive-impedance-certification' / 'page.html').read_text(),
-    'css': '<link rel="stylesheet" href="/research/passive-impedance-certification/guide.css">',
-    'script': '<script type="module" src="/research/passive-impedance-certification/citation.js"></script>',
-}
-RESEARCH = sorted(PAPERS + [BATTERY_ARTICLE] + [read_article(f) for f in sorted(ARTICLES.iterdir()) if f.is_dir()], key=lambda r: r['date'], reverse=True)
+RESEARCH = sorted(PAPERS + [read_article(f) for f in sorted(ARTICLES.iterdir()) if f.is_dir()], key=lambda r: r['date'], reverse=True)
 
 
 def chart_svg(chart):
@@ -337,13 +320,12 @@ paper_page('supplementary', '/research/platonic-views/supplementary/', 'Suppleme
 for r in RESEARCH:
     if r['kind'] != 'Article':
         continue
-    body = r['html'] if 'html' in r else markdown_html(r['body'], r['chart'])
+    body = markdown_html(r['body'], r['chart'])
     page(r['path'], r['title'], r['summary'],
          f'<div class="subhero"><div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/research/">Research</a> / Article</div>'
          f'<div class="eyebrow">Article</div><h1>{escape(r["title"])}</h1><p class="lead">{inline(r["lead"])}</p>'
          f'<p class="fine">By {escape(r["author"])} · <time datetime="{r["date"]}">{long_date(r["date"])}</time></p></div>'
-         f'<article class="article">{body}</article>', 'Research',
-         extra_css=r.get('css', ''), extra_script=r.get('script', ''))
+         f'<article class="article">{body}</article>', 'Research')
 (ROOT/'404.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Page not found · OpenXeroth</title><link rel="stylesheet" href="/assets/site.css"><main class="wrap subhero"><h1>Off the trail.</h1><p>We could not find that page.</p><a class="button" href="/">Return to OpenXeroth</a></main></html>')
 (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://open.xeroth.ai/sitemap.xml\n')
 (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>https://open.xeroth.ai{p}</loc></url>' for p in ['/','/naturecam/','/djuma-birds/','/research/']+[f'/naturecam/{slug}/' for slug, _, _, _ in NATURECAM_COMPONENTS]+['/naturecam/landscape/']+[r[0] for r in LANDSCAPE_REPORTS]+[r['path'] for r in RESEARCH]+['/research/platonic-views/paper/', '/research/platonic-views/supplementary/'])+'</urlset>')
