@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What Passive Impedance Measurements Can Certify · OpenXeroth</title><meta name="description" content="How much of a battery scan can we skip and still know the answer?"><meta name="theme-color" content="#738878"><link rel="icon" href="/assets/xeroth-green.png"><link rel="canonical" href="https://open.xeroth.ai/research/passive-impedance-certification/"><meta property="og:title" content="What Passive Impedance Measurements Can Certify · OpenXeroth"><meta property="og:description" content="How much of a battery scan can we skip and still know the answer?"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/research/epistemic-governance/guide.css"><link rel="stylesheet" href="/research/passive-impedance-certification/guide.css"></head><body><a class="skip" href="#main">Skip to content</a><header class="top"><div class="wrap"><div class="nav"><a class="brand" href="/" aria-label="OpenXeroth home"><img src="/assets/xeroth-green.png" alt="" width="40" height="40">Open<span>Xeroth</span></a><nav aria-label="Main navigation"><a href="/naturecam/">NatureCam</a><a href="/djuma-birds/">Djuma birds</a><a href="/research/" aria-current="page">Research</a><a href="https://base.xeroth.ai/">Base stations</a><a class="nav-github" href="https://github.com/OpenXeroth">GitHub ↗</a></nav></div></div></header><main id="main" class="wrap"><article class="eg" aria-labelledby="eg-title">
+  <div class="breadcrumbs"><a href="https://open.xeroth.ai/">OpenXeroth</a> / <a href="https://open.xeroth.ai/research/">Research</a> / Battery spectroscopy</div>
+  <div class="eg-hero">
+    <header>
+      <div class="eyebrow">OpenXeroth research · Battery spectroscopy</div>
+      <h1 id="eg-title">What passive impedance measurements <em>can certify</em></h1>
+      <p class="lead">Can we skip the slowest part of a battery test and still know the answer?</p>
+      <p class="eg-meta">Graham Wallington and Jackie Lighten · Xeroth AI Limited<br>December 2026 · Author draft · Not peer reviewed</p>
+      <div class="actions"><a class="button" href="main.pdf">Read the paper ↗</a><a class="button secondary" href="https://github.com/OpenXeroth/passive-impedance-certification">Code &amp; data ↗</a><a class="link" href="#citation">Cite ↓</a></div>
+    </header>
+    <aside class="eg-thesis">
+      <div class="eg-label">The decision</div>
+      <h2>A model can be useful for choosing the next test while still being too uncertain to give an answer.</h2>
+      <p>We let a quick calculation choose a measurement. Before trusting the answer, we asked how far apart two explanations could still be.</p>
+      <a href="#limits">What failed and where the claims stop ↓</a>
+    </aside>
+  </div>
+  <div class="eg-grid">
+    <nav class="eg-nav" aria-label="Guide sections">
+      <span class="eg-label">In this paper</span>
+      <a href="#slow">The slow measurement</a><a href="#choose">Choosing the next test</a><a href="#cells">What real cells showed</a><a href="#rivals">The missed alternatives</a><a href="#frontier">A ten-minute limit</a><a href="#limits">What failed</a><a href="#sources">Evidence &amp; sources</a><a href="#citation">Cite the paper</a>
+    </nav>
+    <div class="eg-story">
+      <section id="slow">
+        <div class="eg-label">The question</div>
+        <h2>How long does it take to learn enough?</h2>
+        <p>Imagine sending a tiny alternating current through a battery and watching the voltage follow. At high frequencies the current reverses thousands of times a second. At 0.02 Hz one full cycle takes about 50 seconds. Measuring several cycles at several slow frequencies takes minutes.</p>
+        <p>An engineer may only need one number from that scan. A model fitted to the fast readings could supply it almost immediately. But what if another model matches those readings just as well and gives a different answer?</p>
+        <p>That is a concrete version of the question behind our <a href="https://open.xeroth.ai/research/epistemic-governance/">earlier work</a>. <strong>What has a model actually learned, and when is that enough to act on?</strong></p>
+      </section>
+      <section id="choose">
+        <div class="eg-label">Controlled simulations</div>
+        <h2>Give the model two separate jobs</h2>
+        <p>First, choose what to measure. A quick estimate can suggest where a second of testing is likely to tell us most about the number we want. A more expensive calculation asks which reading does best even if the response is as unhelpful as possible.</p>
+        <p>Then decide whether to stop. Both choosers use the same check. We find outer limits on the answer across a specified family of passive responses consistent with the observations. When the whole range fits inside the allowed error around its midpoint, we can give an answer. If the range is too wide, we keep looking or abstain.</p>
+        <p>We also account for checking more than once. Under the assumed noise model, the statistical test remains valid when the next choice depends on earlier readings. Each new action can be a sine wave or a short change in current followed by a rest.</p>
+        <figure><a href="f1.svg"><img src="f1.svg" alt="The residual limit increases with the number of readings. On one example segment, longer steps sharply narrow the range."></a><figcaption>A worked example. Two explanations survive all affordable sine measurements on a shared history. A sufficiently long step distinguishes them.</figcaption></figure>
+        <p>With both kinds of measurement available, the quick chooser more than halved mean simulated scan time, from <strong>66.32 to 30.03 seconds</strong>. It got 48 of 48 cases right. Neither certified joint rule issued a wrong answer in these cases. That leaves future error possible.</p>
+        <figure><a href="f2.svg"><img src="f2.svg" alt="Simulated completion times for the two choosers and the restricted and unguarded alternatives."></a><figcaption>C_opt_rate is the quick chooser. R_rate plans against the worst next response. A_raw accepts the fitted answer directly and gets 64.3% of its repeated answers wrong on the hybrid task.</figcaption></figure>
+      </section>
+      <section id="cells">
+        <div class="eg-label">Measured data</div>
+        <h2>Hide two readings. Predict their difference.</h2>
+        <p>We used <a href="https://doi.org/10.5281/zenodo.3633835">published battery measurements</a> from Zhang and colleagues. We hid both readings at 1.071 and 952.9 Hz, then asked for the difference in the part of impedance that follows the current in phase.</p>
+        <p>This time the worst-case chooser came out ahead. It certified <strong>40 of 40 differences correctly</strong> within 0.05 ohm. Mean times were 6.87 seconds on 12 early sweeps and 5.47 seconds on 28 other sweeps. Both averages are under seven seconds. Only 22 individual sweeps beat seven seconds.</p>
+        <p>The voltages and currents behind the spectra were measured on real cells. We modelled how long it would take to buy the selected readings. Nobody physically reordered a scan, and no pulse data were added to the recordings.</p>
+      </section>
+      <section id="rivals">
+        <div class="eg-label">A misleading shortcut</div>
+        <h2>Where a local search stopped looking</h2>
+        <p>A common way of checking a fit is to start nearby and try to push its prediction up and down without spoiling agreement with the data. A local search can stop before reaching another good fit. The resulting range can look reassuringly small.</p>
+        <p>Across three tasks, two versions of a capped local search gave <strong>226 wrong approvals</strong>. These were repeated decisions, including 43 on the early contrast task. They do not represent 226 separate batteries.</p>
+        <p>For 86 of the errors we could show a conflicting fit inside the very same circuit library. For all 226, the broader passive family contained a rival. The first comparison isolates a search failure. The second also changes which explanations are allowed.</p>
+        <figure><a href="f3.svg"><img src="f3.svg" alt="Mean contrast acquisition times and counts of wrong approvals under local profiling."></a><figcaption>The global check and the local search answer different questions. A nearby optimum can miss an alternative that matters to the decision.</figcaption></figure>
+      </section>
+      <section id="frontier">
+        <div class="eg-label">A physical limit under specified conditions</div>
+        <h2>What ten minutes could not settle</h2>
+        <p>We then hid the slow reading near 0.02 Hz. Even after removing a steady ageing trend, the slow end was noisy. On all 12 early sweeps we proved that every allowed selection of sine readings costing up to 10 minutes left two answers more than 0.300 ohm apart. No single answer could be within 0.15 ohm of both.</p>
+        <p>We checked whole groups of possible scans at once using exact fractions for the stored numbers. The pair of explanations can change from group to group. This rules out even a better chooser under the same rules.</p>
+        <p>Adding a smoothness assumption changed one case. Looking back at the recorded sweep, we found a selection costing 440.21 seconds that worked on 25C04. Every greedy rule we tested missed it. The extra assumption matters, and the search had the benefit of hindsight.</p>
+        <figure><a href="f4.svg"><img src="f4.svg" alt="Noise increases at the slow end. The smallest proven separations remain above the tolerance diameter for fully covered cases."></a><figcaption>The dotted line marks the largest allowable spread. The star is the one retrospective success under the added smoothness assumption.</figcaption></figure>
+      </section>
+      <section id="limits" class="boundary">
+        <div class="eg-label">The joint test failed</div>
+        <h2>What failed and where the claims stop</h2>
+        <p><strong>4 criteria passed and 3 failed.</strong> The numerical, controlled safety, hybrid and mid-band checks passed. Overall speed, diagnosis and the early low-frequency criterion failed. The early group contained only 6 cells.</p>
+        <p>The proposed diagnostic rule, Popper_R, never switched on in 72 trials. In all 12 simulated drift cases, a wrong approval at 67.93 seconds came just before the alarm at 68.13 seconds. Stopping on approval would have hidden the alarm. A fast repeat measurement could check whether the cell has changed. We have yet to test that safeguard.</p>
+        <p>All pulses here were simulated. <a href="https://doi.org/10.1016/j.joule.2024.05.003">Jake Huang and colleagues (2024)</a> and <a href="https://doi.org/10.1021/acsenergylett.5c03055">Huang and Wolfgang G. Zeier (2026)</a> developed and described the joint use of high-frequency waves and slower steps through a shared model on real devices. We tested how to choose between those measurements automatically.</p>
+      </section>
+      <figure><a href="f5.svg"><img src="f5.svg" alt="Simulated faults and the proportion of real sweeps rejecting a restricted two-band explanation by age rank."></a><figcaption>Rejecting a narrow explanation does not tell us what caused a change. The measured groups include several temperatures.</figcaption></figure>
+      <section id="sources">
+        <div class="eg-label">Evidence &amp; sources</div>
+        <h2>Check the record</h2>
+        <p>The <a href="main.pdf">paper</a> gives the proofs and limitations. The <a href="https://github.com/OpenXeroth/passive-impedance-certification">repository</a> contains the derived tables and verification code. Original spectra by <a href="https://doi.org/10.1038/s41467-020-15235-7">Zhang et al.</a> are available on <a href="https://doi.org/10.5281/zenodo.3633835">Zenodo</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        <p>The protocol was locked locally at 21 Dec 2026 22:05:10 UTC, without an external timestamp. After a reboot, 58 completed jobs were retained. A clean rebuild matched all 437 numerical products byte for byte. The two passes together spanned 79.1 minutes. AI helped with coding and writing. No language model ran during acquisition or certification.</p>
+        <pre>./reproduce.sh --quick
+
+Pre-score manifest · SHA-256
+b5a3636833e3355270b27286b9e024027b391ffeb110dac6914928cace79673e
+
+Numerical inventory · SHA-256
+826fd7e405ee997746b1591325c9e58b5bca524210d17698eb9819fdbb2202d2</pre>
+      </section>
+      <section id="citation">
+        <div class="eg-label">Author draft</div><h2>Cite the paper</h2>
+        <pre id="bib">@misc{wallingtonLighten2026impedance,
+  author = {Wallington, Graham and Lighten, Jackie},
+  title = {What Passive Impedance Measurements Can Certify: Anytime-Valid Conic Bounds, Decoupled Acquisition, and Physical Limits in Battery Spectroscopy},
+  year = {2026},
+  howpublished = {Xeroth AI Limited},
+  note = {Author draft},
+  url = {https://open.xeroth.ai/research/passive-impedance-certification/}
+}</pre>
+        <div class="actions"><button class="button" id="copy" type="button">Copy BibTeX</button><span id="copied" role="status"></span></div>
+      </section>
+    </div>
+  </div>
+</article>
+</main><footer><div class="wrap footer-row"><div><span>OpenXeroth is part of <a href="https://xeroth.ai">Xeroth</a>.</span></div><div class="footer-links"><a href="https://www.youtube.com/@djumacam">Djuma Cam on YouTube ↗</a><a href="https://github.com/OpenXeroth">GitHub ↗</a><a href="https://www.djuma.com/djumacam">The Djuma story ↗</a></div></div></footer><script type="module" src="/research/passive-impedance-certification/citation.js"></script></body></html>
