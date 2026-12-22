@@ -25,3 +25,25 @@
   .subhero .breadcrumbs { grid-column: 1 / -1; margin: 0 }
   .subhero h1, .subhero .lead { margin: 0 }
 }
+
+#practice { padding:clamp(14px,3vw,32px); border:1px solid var(--line); border-radius:12px; background:var(--pale); margin:0 0 48px }
+#practice h2 { margin:8px 0 }
+.practice-grid { display:grid; grid-template-columns:2.3fr 1fr; align-items:center; gap:24px; margin:22px 0 16px }
+.practice-guide p { font-size:16px; margin:0 0 16px; line-height:1.45 }
+.practice-guide strong { display:block; color:var(--deep); margin-bottom:3px }
+.practice-view { cursor:crosshair; position:relative; overflow:hidden; border-radius:8px; touch-action:none; user-select:none; aspect-ratio:16/9 }
+.practice-view svg { display:block; width:100%; height:100%; pointer-events:none }
+.practice-view .selection,.practice-view .boundary { position:absolute; border:2px solid #fff; pointer-events:none }
+.practice-view .boundary { inset:32.5%; border:1.5px dashed #fff; box-shadow:0 0 0 1px #24433555 }
+.practice-view .selection { box-shadow:0 0 0 100vw #102b2880 }
+.practice-view .pin { position:absolute; width:14px; height:14px; border-radius:50%; background:#ffcf61; border:2px solid #fff; box-shadow:0 0 4px #263f37; transform:translate(-50%,-50%); pointer-events:none }
+.practice-tools { display:flex; gap:8px; flex-wrap:wrap; align-items:center }
+.practice-tools button { color:white; background:var(--deep); padding:10px 14px; border:0; border-radius:6px; font:600 15px var(--sans); min-height:44px; cursor:pointer }
+.practice-tools button:hover { background:var(--ink) }
+.practice-tools output { font-size:15px; margin-left:auto; font-weight:600 }
+#practice .fine { margin:18px 0 0; line-height:1.5 }
+@media(max-width:840px) {
+ .practice-grid {grid-template-columns:1fr; gap:16px; margin-bottom:0}
+ .practice-tools output { width:100%; margin:4px 0 }
+ .practice-tools button { font-size:14px; padding:8px 10px }
+}
