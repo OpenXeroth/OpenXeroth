@@ -192,9 +192,6 @@ def read_article(folder):
 
 # Papers have hand-written guide pages above. Articles are every folder in research/articles/.
 PAPERS = [
-    {'path': '/research/epistemic-governance/', 'kind': 'Research · author draft, not peer reviewed', 'date': '2026-12-21',
-     'title': 'Separating Exploration from Reliance',
-     'summary': 'What can AI learn from human trackers about testing an idea before trusting it? Graham Wallington and Jackie Lighten report on nine studies.'},
     {'path': '/research/platonic-views/', 'kind': 'Research · draft paper, to be posted on arXiv', 'date': '2026-12-21',
      'title': 'Platonic Views: do separate AI models learn the same picture of the world?',
      'summary': 'The Platonic Representation Hypothesis, world models and why they differ from chatbots, the recent theorem, and our own measurements: a radar model and a camera model trained apart find the same place eight times as often when each learned from two dates of a place, and a network trained on matched pairs scores about twice as high against the same finished models. With the full draft of the paper.'},
