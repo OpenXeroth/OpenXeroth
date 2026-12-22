@@ -30,7 +30,7 @@ NATURECAM_COMPONENTS = [
     ),
     (
         'hosana', 'Hosana',
-        'Hosana is NatureCam’s camera assistant, named after a leopard who grew up on Djuma. The volunteer operators we call zoomies choose the shots. Hosana helps them move between views and repeat a favourite sequence on DjumaCam.',
+        'Hosana was a leopard who grew up on Djuma. He spent hours watching Gowrie Dam, just as DjumaCam does. We named NatureCam’s camera assistant after him.',
         '''<h2>How a zoomie records a pattern</h2>
 <p>A zoomie knows where to look along the bank at Gowrie Dam, which gaps in the trees give a clear view and where it pays to wait. A pattern lets them share that knowledge. NatureCam saves where the camera pointed, how far it zoomed in and how long it stayed there.</p>
 <ol>
@@ -43,10 +43,7 @@ NATURECAM_COMPONENTS = [
 <p>Some pauses matter. A zoomie can use <strong>Lock view</strong> to preserve a particular stop. During playback Hosana checks where the camera and lens actually settled before making a small correction.</p>
 <h2>Handing over the camera</h2>
 <p>Choose a saved pattern while you have camera control, then select <strong>Give Hosana control</strong>. From wherever the camera is pointing, Hosana finds the opening view and starts the pattern. It returns to the beginning after each pass and can keep going when the zoomie leaves.</p>
-<p>Viewers always see the live picture. Only the camera moves repeat. If the waterbuck has moved on, the camera still visits the same spot. A zoomie can take control at any time to follow the action, stop the pattern or choose another one.</p>
-<h2>What comes next for Hosana</h2>
-<p>Today, Hosana helps zoomies control the camera. In time we want Hosana to help viewers follow the stories of individual animals, just as people once followed the Little Chief.</p>
-<p>Our plan is for the Hosana Spatial Module (HSM) to detect animals in the picture. A re-identification system would look for evidence that an animal has visited before. A camera director would choose the next shot, the camera controller would make the move, and a scriptwriter and narrator would tell viewers what was happening.</p>''',
+<p>Viewers always see the live picture. Only the camera moves repeat. If the waterbuck has moved on, the camera still visits the same spot. A zoomie can take control at any time to follow the action, stop the pattern or choose another one.</p>''',
     ),
     (
         'restreamer', 'Restreamer',
@@ -184,8 +181,8 @@ hosana_story = """
     <h2 id="little-chief">The Little Chief</h2>
     <p>In February 2016, people watching a live safari saw two leopard cubs just hours after they were born on Djuma. Their mother was Karula. The cubs were Xongile and her brother Hosana, whose name means “the Little Chief”.</p>
     <p>When Karula disappeared the following year, Hosana had to learn to hunt for himself. Guide <a href="https://africageographic.com/?p=149869">Jamie Paterson remembers</a> him trying his luck with terrapins. People around the world watched him grow into a skilled hunter.</p>
-    <p>Hosana spent many hours in front of DjumaCam at Gowrie Dam. At 10 pm on 15 July 2018, the camera caught him <a href="https://www.youtube.com/watch?v=8Li8_wpTt0A">ambushing an impala</a>.</p>
-    <p>For those who knew his face, seeing a leopard at the water meant something more. It was Hosana again. That’s why we chose his name.</p>
+    <p>While Hosana watched the dam, DjumaCam often watched him. At 10 pm on 15 July 2018, the camera caught him <a href="https://www.youtube.com/watch?v=8Li8_wpTt0A">ambushing an impala</a>.</p>
+    <p>Today, the volunteers who operate DjumaCam are known as zoomies. They choose where to look and how long to linger. Hosana helps them move smoothly between those views and repeat a favourite sequence.</p>
     <nav class="hosana-links" aria-label="Explore Hosana"><a href="#patterns">See a camera pattern</a><a href="#practice">Try the controls</a></nav>
   </div>
 </section>
