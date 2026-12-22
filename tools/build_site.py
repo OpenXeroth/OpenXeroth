@@ -23,9 +23,29 @@ NATURECAM_COMPONENTS = [
         'Let volunteer operators steer the camera without logging in to the camera itself.',
         '''<h2>A control room in the browser</h2>
 <p>Djuma’s volunteers, known as zoomies, take turns looking for wildlife and following it as it moves. The dashboard gives approved operators a live view and controls to pan, tilt and zoom from a browser. The picture has a short delay so an operator can see the effect of a move and stop where they want.</p>
+<p>Zoomies can also record a pattern for <a href="/naturecam/xelthara/">Xelthara</a> to repeat on the live camera.</p>
 <h2>Why separate the dashboard from the camera?</h2>
 <p>Operators sign in to NatureCam with their own accounts. The dashboard sends their moves to the camera, so volunteers do not need the camera’s password or access to its settings. NatureCam gives camera control to one operator at a time so two people cannot steer against each other.</p>
 <p>Viewers can follow the same camera on YouTube while a zoomie is at the controls. <a href="https://cam.djuma.com/">Open the Djuma dashboard</a> or <a href="https://www.youtube.com/@djumacam/live">watch the broadcast</a>.</p>''',
+    ),
+    (
+        'xelthara', 'Xelthara',
+        'Xelthara is NatureCam’s camera assistant. Djuma’s volunteer operators, known as zoomies, record a sequence of views called a pattern. Xelthara plans smooth moves between them and repeats the pattern on the live camera.',
+        '''<h2>How a zoomie records a pattern</h2>
+<p>A zoomie knows where to look along the bank at Gowrie Dam, which gaps in the trees give a clear view and where it pays to wait. A pattern lets them share that knowledge. NatureCam saves where the camera pointed, how far it zoomed in and how long it stayed there.</p>
+<ol>
+  <li>Open <strong>Camera patterns</strong> in the <a href="/naturecam/zoomie-dashboard/">Zoomie dashboard</a> and choose <strong>Record pattern</strong>.</li>
+  <li>Move the camera as usual. Pan across the water, zoom in on the far bank and hold the view for as long as you want the audience to see it. You can also record while another zoomie drives.</li>
+  <li>Name the pattern and choose <strong>Finish and save</strong>. The shared library shows who created it and how long it runs. You can edit your pattern or make a copy to try a different pace.</li>
+</ol>
+<h2>How Xelthara plans the shot</h2>
+<p>Suppose a zoomie spots a waterbuck. They pan to the right, zoom in and tilt down to bring it into the centre of the picture. Switching between controls takes time. The whole move takes eight seconds.</p>
+<p>Xelthara reads the camera positions and their timing. It looks for adjustments that belong to the same shot. In this example it starts panning and tilting together while the view is still wide, then brings in the zoom as the camera approaches the waterbuck. The camera covers more ground early in the shot and slows as it settles on the final view at eight seconds.</p>
+<p>Some pauses matter. A zoomie can use <strong>Lock view</strong> to preserve a particular stop. During playback Xelthara checks where the camera and lens actually settled before making a small correction.</p>
+<h2>Handing over the camera</h2>
+<p>Choose a saved pattern while you have camera control, then select <strong>Give Xelthara control</strong>. From wherever the camera is pointing, Xelthara finds the opening view and starts the pattern. It returns to the beginning after each pass and can keep going when the zoomie leaves.</p>
+<p>Viewers always see the live picture. Only the camera moves repeat. If the waterbuck has moved on, the camera still visits the same spot. A zoomie can take control at any time to follow the action, stop the pattern or choose another one.</p>
+<p>Our aim is to grow Xelthara into an AI camera controller that supports zoomies and makes their work easier.</p>''',
     ),
     (
         'restreamer', 'Restreamer',
@@ -67,6 +87,7 @@ naturecam_flow = """
       <h3>Camera control</h3>
       <ol role="list">
         <li class="flow-node"><a href="/naturecam/zoomie-dashboard/">Zoomie dashboard</a><span>Volunteers see the live picture and send camera moves back.</span></li>
+        <li class="flow-node"><a href="/naturecam/xelthara/">Xelthara</a><span>Repeats a zoomie’s pattern of views on the live camera.</span></li>
       </ol>
     </section>
     <section class="flow-branch">
@@ -132,19 +153,45 @@ page('/naturecam/landscape/', 'Landscape | NatureCam',
 </article>''', 'NatureCam')
 
 
+# Start with a still comparison. The controls appear only if the script runs.
+def shot_view(label, box):
+    return f'''<div><strong>{label}</strong>
+<svg viewBox="{box}" role="img" aria-label="{label}, an illustrated view of the waterbuck at the dam">
+  <image href="/assets/gowrie.svg" width="960" height="400"/>
+</svg></div>'''
+
+
+comparison = f'''
+<figure class="shot-demo" aria-labelledby="shot-caption">
+  <div class="shot-views">
+    {shot_view('The zoomie’s recording', '414.55 98.18 290.91 163.64')}
+    {shot_view('Xelthara’s plan', '311.33 106.84 394.03 221.64')}
+  </div>
+  <div class="shot-controls" hidden>
+    <button type="button">Play from start</button>
+    <input type="range" min="0" max="8" step="0.01" value="4.5" aria-label="Time into the camera move">
+    <span class="shot-time"></span>
+  </div>
+  <figcaption id="shot-caption">Watch the waterbuck’s feet as the lens zooms in. In this eight-second illustration, Xelthara starts tilting earlier to keep the whole animal in view.</figcaption>
+</figure>'''
+
 for slug, name, summary, content in NATURECAM_COMPONENTS:
     component_links = ' · '.join(
         f'<a href="/naturecam/{other_slug}/">{other_name}</a>'
         for other_slug, other_name, _, _ in NATURECAM_COMPONENTS if other_slug != slug
     )
+    demo = slug == 'xelthara'
+    figure = comparison if demo else zoomie_screenshot if slug == 'zoomie-dashboard' else ''
     page(f'/naturecam/{slug}/', f'{name} | NatureCam', summary, f'''
 <div class="subhero">
 <div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/naturecam/">NatureCam</a> / {name}</div>
 <h1>{name}</h1><p class="lead">{summary}</p>
-</div>{zoomie_screenshot if slug == "zoomie-dashboard" else ""}
+</div>{figure}
 <article class="article">{content}
 <h2>Other NatureCam components</h2><nav aria-label="Other NatureCam components">{component_links}</nav>
-</article>''', 'NatureCam')
+</article>''', 'NatureCam',
+         extra_script='<script type="module" src="/assets/xelthara.js"></script>' if demo else '',
+         extra_css='<link rel="stylesheet" href="/assets/xelthara.css">' if demo else '')
 
 page('/research/acoustic-re-id-research/','Can AI be used to identify individual animals accurately?', 'Plain-English guide to our acoustic re-identification research, with the full paper, source code, dataset and model links.', f'''
 <div class="subhero"><div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/research/">Research</a> / Acoustic re-identification</div><div class="eyebrow">Acoustic re-identification research</div><h1>Can AI be used to identify <br><em>individual animals accurately?</em></h1><p class="lead">Previous studies suggest AI can recognise individual animals from their calls. We found that recording conditions and the way recordings are divided for testing can inflate that apparent accuracy. Our study examines how much the background, microphone and recording session contribute to the result.</p><div class="actions"><a class="button" href="{preprint}">Read the bioRxiv preprint <span>↗</span></a><a class="button secondary" href="{repo}">Explore the code <span>↗</span></a></div></div><div class="stats"><div class="stat"><span class="big-number">9</span><small>species · eight birds and one bat</small></div><div class="stat"><span class="big-number">13</span><small>datasets evaluated</small></div><div class="stat"><span class="big-number">36</span><small>neural-network models, compared with two simple reference methods</small></div></div>

@@ -54,3 +54,16 @@ The default bird view groups detections by species within a selected SAST calend
 Wikimedia Commons image metadata supplies each photograph's author, licence and licence link. Verified credits are cached for seven days. Images whose credits cannot be verified are withheld, while their Commons source link remains available. Neither checklist warnings nor image-credit lookups change the underlying recording archive or the research datasets.
 
 Software DOI: https://doi.org/10.5281/zenodo.23167850. Evidence DOI: https://doi.org/10.5281/zenodo.23174588. The 6 October 2026 v10 PDFs use CC BY-NC 4.0; software remains Apache-2.0.
+
+## Xelthara camera example
+
+The [Xelthara component](https://open.xeroth.ai/naturecam/xelthara/) uses
+an original illustration and synthetic positions. It has no connection
+to the camera or the control API. The eight-second example comes from the
+NatureCam Xelthara README, tested by
+`test_eight_second_waterhole_example_keeps_the_final_view`. To refresh
+`site/assets/xelthara.js`, run that example in edit mode in NatureCam.
+Use the `recording` and planned `positions` through second eight inclusive,
+rounding to five decimals. The browser interpolates the two sets of poses
+over the same illustrated landscape. These are intended positions.
+Actual lens response and footage quality are outside the illustration.
