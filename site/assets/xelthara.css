@@ -1,0 +1,27 @@
+.shot-demo { margin: 0; padding: clamp(14px, 2.5vw, 30px); background: var(--pale); border: 1px solid var(--line); border-radius: 12px }
+.shot-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px }
+.shot-views strong { display: block; font-size: 1rem; margin-bottom: 8px }
+.shot-views svg { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 6px; background: #bbd1cd }
+.shot-controls:not([hidden]) { display: flex; align-items: center; gap: 16px; margin-top: 18px }
+.shot-controls button { min-height: 44px; min-width: 142px; padding: 8px 14px; background: var(--deep); color: white; font: 600 15px var(--sans); border: none; border-radius: 6px }
+.shot-controls button:hover { background: var(--ink) }
+.shot-controls input { flex: 1; width: 0; min-width: 50px; height: 36px; margin: 0; padding: 0; accent-color: var(--deep); cursor: pointer }
+.shot-controls :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px }
+.shot-time { font-variant-numeric: tabular-nums; font-size: 15px; white-space: nowrap }
+.shot-demo figcaption { margin-top: 14px; color: var(--muted); font-size: 16px; line-height: 1.5 }
+.shot-demo + .article h2:first-child { margin-top: 38px }
+.shot-demo + .article li { padding-left: 6px; margin-bottom: 12px }
+@media(max-width:680px) {
+  .shot-views { grid-template-columns: 1fr; gap: 12px }
+  .shot-views strong { font-size: 15px; margin-bottom: 4px }
+  .shot-controls:not([hidden]) { flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 8px }
+  .shot-controls input { order: -1; flex: 1 0 100% }
+  .shot-demo figcaption { font-size: 15px }
+}
+.subhero { max-width: none; padding: 34px 0 }
+.subhero .lead { margin-bottom: 0 }
+@media(min-width:900px) {
+  .subhero { display: grid; grid-template-columns: 40% 1fr; align-items: center; row-gap: 22px; padding: 42px 0 36px }
+  .subhero .breadcrumbs { grid-column: 1 / -1; margin: 0 }
+  .subhero h1, .subhero .lead { margin: 0 }
+}
