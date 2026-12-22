@@ -134,3 +134,96 @@ function setup(figure) {
 }
 
 if (typeof document !== 'undefined') setup(document.querySelector('.shot-demo'));
+
+// Illustrative rehearsal. All coordinates and movement stay in this page.
+function practice(root) {
+  const get = selector => root.querySelector(selector);
+  const el=get('.practice-view'), svg=get('svg'), box=get('.selection');
+  const mark=get('.pin'), hold=get('.boundary'), status=get('output');
+  const animals=[...svg.querySelectorAll('use')].filter(u=>u.href.baseVal==='#buck');
+  const initial=[160,20,640];
+  const limit=(x,max)=>Math.max(0,Math.min(max,x));
+  let [x,y,w]=initial, offset=0, down, timer, action, selected;
+  function draw() {
+    x=limit(x,960-w); y=limit(y,400-w*9/16);
+    svg.setAttribute('viewBox',[x,y,w,w*9/16].join(' '));
+    animals.forEach((node,i)=>node.setAttribute('transform','translate('+offset+' 0)'+(i?' translate(0 396) scale(1 -.46)':'')));
+    mark.hidden=!selected;
+    if(selected) {
+      mark.style.left=100*(selected[0]+offset-x)/w+'%';
+      mark.style.top=100*(selected[1]-y)/(w*9/16)+'%';
+    }
+  }
+  function stop(text) {
+    clearTimeout(timer);cancelAnimationFrame(action);
+    down=selected=null;hold.hidden=box.hidden=true;
+    status.value=text; draw();
+  }
+  function move(cx,cy,width) {
+    stop(width<w?'Framing':'Centring');
+    const begin=performance.now(),old=[x,y,w];
+    function tick(t) {
+      const k=1-(1-limit((t-begin)/820,1))**3;
+      [x,y,w]=[cx-width/2,cy-width*9/32,width].map((v,i)=>old[i]+k*(v-old[i]));
+      draw();
+      if(k<1)action=requestAnimationFrame(tick);
+      else status.value='View framed';
+    }
+    action=requestAnimationFrame(tick);
+  }
+  function follow(px,py) {
+    stop('Following the selected detail');
+    if(px-offset<510||px-offset>602||py<175||py>270) {
+      status.value='Double-click the waterbuck to follow';return;
+    }
+    selected=[px-offset,py];hold.hidden=false;
+    let last=performance.now(),direction=-1;
+    function tick(t) {
+      const dt=limit((t-last)/1000,.05);last=t;
+      offset+=direction*dt*51;
+      if(offset< -308||offset>149)direction*=-1;
+      const dx=selected[0]+offset-x-w/2,dy=selected[1]-y-w*9/32;
+      const outside=Math.abs(dx)>.175*w||Math.abs(dy)>.175*w*9/16;
+      if(outside){x+=dx*dt*1.1;y+=dy*dt*1.1;}
+      const message=outside?'Following':'Holding the shot';
+      if(status.value!==message)status.value=message;
+      draw();action=requestAnimationFrame(tick);
+    }
+    action=requestAnimationFrame(tick);
+  }
+  const pos=e=>{
+    const r=el.getBoundingClientRect();
+    return [limit((e.clientX-r.left)/r.width,1),limit((e.clientY-r.top)/r.height,1)];
+  };
+  let last;
+  el.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return;
+    stop('Choose a view');el.setPointerCapture(e.pointerId);
+    down=pos(e);
+  };
+  function drag(e) {
+    const [u,v]=pos(e),[a,b]=down;
+    const size=Math.min(Math.max(Math.abs(u-a),Math.abs(v-b)),u<a?a:1-a,v<b?b:1-b);
+    const l=u<a?a-size:a,t=v<b?b-size:b;
+    box.hidden=size<.018;
+    Object.assign(box.style,{left:l*100+'%',top:t*100+'%',width:size*100+'%',height:size*100+'%'});
+    return [l+size/2,t+size/2,size];
+  }
+  el.onpointermove=e=>{if(down)drag(e);};
+  el.onpointerup=e=>{
+    if(!down)return;
+    const [a,b,size]=drag(e),cx=x+w*a,cy=y+w*b*9/16,now=performance.now();
+    down=null;box.hidden=true;
+    if(size>=.018){last=null;move(cx,cy,Math.max(100,w*size));}
+    else if(last&&now-last.time<325&&Math.hypot(a-last.a,b-last.b)<.05){last=null;follow(cx,cy);}
+    else{last={a,b,time:now};timer=setTimeout(()=>{last=null;move(cx,cy,w);},325);}
+  };
+  el.onpointercancel=()=>stop('Stopped');
+  get('[data-action=reset]').onclick=()=>{[x,y,w]=initial;offset=0;stop('Ready to practise');};
+  get('[data-action=stop]').onclick=()=>stop('Stopped');
+  get('[data-action=follow]').onclick=()=>{[x,y,w]=initial;offset=0;follow(530,219);};
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')stop('Stopped');});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('Paused');});
+  draw();
+}
+if(typeof document!=='undefined'&&document.querySelector('#practice'))practice(document.querySelector('#practice'));

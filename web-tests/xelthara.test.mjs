@@ -28,3 +28,10 @@ test('NatureCam links to the example and loads the controls only on the Xelthara
   assert.match(page, /<script type="module" src="\/assets\/xelthara.js">/);
   assert.match(read('sitemap.xml'), /https:\/\/open.xeroth.ai\/naturecam\/xelthara\//);
 });
+
+test('practice is local, offers a reset and shows how to regain live control',()=>{
+  const page=readFileSync(new URL('../site/naturecam/xelthara/index.html',import.meta.url),'utf8');
+  const code=readFileSync(new URL('../site/assets/xelthara.js',import.meta.url),'utf8');
+  for(const label of ["Click to point","Draw to frame","Double-click to follow","Reset view","Exit trial"])assert.ok(page.includes(label));
+  assert.doesNotMatch(code,/fetch\(|WebSocket|\/api\//);
+});

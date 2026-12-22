@@ -30,7 +30,7 @@ NATURECAM_COMPONENTS = [
     ),
     (
         'xelthara', 'Xelthara',
-        'Xelthara is NatureCam’s camera assistant. Djuma’s volunteer operators, known as zoomies, record a sequence of views called a pattern. Xelthara plans smooth moves between them and repeats the pattern on the live camera.',
+        'Djuma’s volunteer camera operators, known as zoomies, choose the shots. Xelthara plans the moves between them and can repeat a sequence of views on the live camera. Try three new ways to frame a shot below.',
         '''<h2>How a zoomie records a pattern</h2>
 <p>A zoomie knows where to look along the bank at Gowrie Dam, which gaps in the trees give a clear view and where it pays to wait. A pattern lets them share that knowledge. NatureCam saves where the camera pointed, how far it zoomed in and how long it stayed there.</p>
 <ol>
@@ -175,13 +175,33 @@ comparison = f'''
   <figcaption id="shot-caption">Watch the waterbuck’s feet as the lens zooms in. In this eight-second illustration, Xelthara starts tilting earlier to keep the whole animal in view.</figcaption>
 </figure>'''
 
+practice_scene = (ROOT/'assets/gowrie.svg').read_text().replace('0 0 960 400','160 20 640 360')
+practice = f"""
+<section id="practice" aria-label="Practise camera controls">
+<div class="eyebrow">Practice view · Illustration</div>
+<h2>Try framing a waterbuck</h2>
+<p>This practice view runs in your browser. Nothing here moves DjumaCam.</p>
+<div class="practice-grid">
+<div class="practice-view">{practice_scene}<div class="boundary" hidden></div><div class="selection" hidden></div><span class="pin" hidden></span></div>
+<div class="practice-guide">
+<p><strong>Click to point</strong>Click or tap a spot to bring it to the centre.</p>
+<p><strong>Draw to frame</strong>Drag a box around the view you want. Release to move closer.</p>
+<p><strong>Double-click to follow</strong>Double-click or double-tap the waterbuck’s head. Watch the dot. The camera holds until the dot leaves the middle box.</p>
+</div></div>
+<div class="practice-tools"><button type="button" data-action="reset">Reset view</button>
+<button type="button" data-action="follow">Follow the head</button>
+<button type="button" data-action="stop">Stop</button>
+<output aria-live="polite">Ready to practise</output></div>
+<p class="fine">During an arranged live trial, choose <strong>Try Xelthara</strong> on the zoomie dashboard. Use Stop, Escape or manual movement to take over. If the detail disappears, select it again. Choose Exit trial to return to ordinary controls.</p>
+</section>
+<h2>See how a pattern works</h2>"""
 for slug, name, summary, content in NATURECAM_COMPONENTS:
     component_links = ' · '.join(
         f'<a href="/naturecam/{other_slug}/">{other_name}</a>'
         for other_slug, other_name, _, _ in NATURECAM_COMPONENTS if other_slug != slug
     )
     demo = slug == 'xelthara'
-    figure = comparison if demo else zoomie_screenshot if slug == 'zoomie-dashboard' else ''
+    figure = practice + comparison if demo else zoomie_screenshot if slug == 'zoomie-dashboard' else ''
     page(f'/naturecam/{slug}/', f'{name} | NatureCam', summary, f'''
 <div class="subhero">
 <div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/naturecam/">NatureCam</a> / {name}</div>
