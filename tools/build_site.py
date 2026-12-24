@@ -262,7 +262,7 @@ def read_article(folder):
     lead, rest = body.split('\n', 1)[1].lstrip('\n').split('\n\n', 1)
     chart = folder / 'chart.json'
     return {**meta, 'kind': 'Article', 'path': f'/research/{folder.name}/', 'lead': lead, 'body': rest,
-            'chart': json.loads(chart.read_text()) if chart.exists() else None}
+            'folder': folder, 'chart': json.loads(chart.read_text()) if chart.exists() else None}
 
 
 # Papers have hand-written guide pages above. Articles are every folder in research/articles/.
@@ -327,12 +327,14 @@ def slug(t):
     return re.sub(r'[^a-z0-9]+', '-', t.lower()).strip('-')
 
 
-def markdown_html(md, chart=None):
+def markdown_html(md, chart=None, folder=None):
     html, refs = [], False
     for block in [b.strip('\n') for b in re.split(r'\n\s*\n', md) if b.strip()]:
         lines = block.split('\n')
         if block == '<!-- chart -->':
             html.append(chart_svg(chart))
+        elif m := re.fullmatch(r'<!-- figure: ([a-z0-9-]+) -->', block):
+            html.append((folder / f'{m.group(1)}.html').read_text().strip())
         elif m := re.fullmatch(r'!\[([^\]]*)\]\(([^)\s]+)\)', block):
             html.append(f'<figure class="chart-figure"><img src="{escape(m.group(2))}" alt="{escape(m.group(1))}" loading="lazy"></figure>')
         elif block.startswith('### '):
@@ -401,7 +403,7 @@ paper_page('supplementary', '/research/platonic-views/supplementary/', 'Suppleme
 for r in RESEARCH:
     if r['kind'] != 'Article':
         continue
-    body = markdown_html(r['body'], r['chart'])
+    body = markdown_html(r['body'], r['chart'], r['folder'])
     page(r['path'], r['title'], r['summary'],
          f'<div class="subhero"><div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/research/">Research</a> / Article</div>'
          f'<div class="eyebrow">Article</div><h1>{escape(r["title"])}</h1><p class="lead">{inline(r["lead"])}</p>'
