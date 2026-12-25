@@ -43,6 +43,9 @@ img.species-photo{object-fit:contain!important;background:var(--pale)}
 .flow-node+.flow-node::before{content:"↓";position:absolute;top:-26px;left:50%;transform:translateX(-50%);color:var(--deep);font-weight:700}
 .flow-destination{background:#f8faf6}
 .naturecam-flow figcaption,.zoomie-screenshot figcaption{margin-top:14px;color:var(--muted);font-size:.9em}
+.zoomie-film{margin:0 0 56px}
+.zoomie-film p{max-width:780px;margin:20px 0 0}
+.zoomie-film iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;border-radius:8px}
 .zoomie-screenshot{margin:0 0 28px}
 .zoomie-screenshot img{display:block;width:100%;height:auto;border-radius:8px}
 @media(max-width:700px){
