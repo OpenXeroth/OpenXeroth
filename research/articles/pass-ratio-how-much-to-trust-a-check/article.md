@@ -1,6 +1,6 @@
 ---
 title: The pass ratio: how much should you trust work that has been checked?
-date: 2026-12-24
+date: 2026-12-25
 author: Graham Wallington
 summary: Language models now write scientific papers, proofs and programs, and are often used to check them too. The pass ratio is a simple number that shows how much an approval should change your mind. What it is, how to work it out, and what it shows about 61 published checks.
 ---
@@ -9,7 +9,7 @@ summary: Language models now write scientific papers, proofs and programs, and a
 
 Language models now write scientific papers, proofs and computer programs, and are often used to check them too. This article explains the pass ratio, a simple number that shows how much you learn when a checker approves a piece of work, and what it shows about the checks in use today.
 
-The full paper, with the source and working for every figure, is [How and why large language models fail at scientific reasoning](https://doi.org/10.5281/zenodo.25616789). It is a preprint, published on Zenodo with the DOI [10.5281/zenodo.25616789](https://doi.org/10.5281/zenodo.25616789).
+The full paper, with the source and working for every figure, is [How and why large language models fail at scientific reasoning](https://open.xeroth.ai/papers/llm-scientific-reasoning-v1.pdf) (PDF, 143 pages). It is a preprint.
 
 ## Summary
 
@@ -126,11 +126,11 @@ You will rarely be given a pass ratio. These questions help you judge whether it
 - **It does not show what a strict check costs.** One model that could search databases [had a ratio of 15.8 for judging references](https://arxiv.org/abs/2607.18360), but it passed only 52 in 100 of the genuine ones.
 - **The 61 checks are not a complete list.** I chose them by rules set out in the paper, and some rest on small numbers. The gap between the four best checks and the rest is large enough not to depend on that. The exact order of the others means little.
 
-The paper was made with Claude, a language model, working under my direction, and it has not been peer reviewed. So the questions above apply to it as well. Every ratio can be checked: Appendix A of [the paper](https://doi.org/10.5281/zenodo.25616789) gives the figures behind all 61, and Appendix B gives the formulas and a program that repeats the main calculations from public data.
+The paper was made with Claude, a language model, working under my direction, and it has not been peer reviewed. So the questions above apply to it as well. Every ratio can be checked: Appendix A of [the paper](https://open.xeroth.ai/papers/llm-scientific-reasoning-v1.pdf) gives the figures behind all 61, and Appendix B gives the formulas and a program that repeats the main calculations from public data.
 
 ## Sources
 
-- Wallington, [How and why large language models fail at scientific reasoning: evidence, causes and what checking can establish](https://doi.org/10.5281/zenodo.25616789), preprint, Zenodo, December 2026, doi 10.5281/zenodo.25616789
+- Wallington, [How and why large language models fail at scientific reasoning: evidence, causes and what checking can establish](https://open.xeroth.ai/papers/llm-scientific-reasoning-v1.pdf), preprint, Xeroth AI Limited, December 2026
 - Alfaqeeh et al., [Beyond fabrication: Misattributed numbers in papers written by AI research agents](https://arxiv.org/abs/2610.38691), arXiv 2610.38691
 - Deeks and Altman, [Diagnostic tests 4: likelihood ratios](https://doi.org/10.1136/bmj.329.7458.168), BMJ 2004;329:168
 - Huang et al., [Reward Hacking Challenges Oversight of Autonomous Research Agents](https://arxiv.org/abs/2609.28614), arXiv 2609.28614
