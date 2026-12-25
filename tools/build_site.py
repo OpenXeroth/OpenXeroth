@@ -106,6 +106,12 @@ naturecam_flow = """
   </div>
   <figcaption>Sentinel records straight from the camera feed, before Guardian can switch to standby.</figcaption>
 </figure>"""
+zoomie_film = """
+<section class="zoomie-film" id="film" aria-labelledby="film-title">
+  <h2 id="film-title">What is a zoomie?</h2>
+  <iframe src="https://www.youtube-nocookie.com/embed/a17YWdbRKko?rel=0" title="What is a zoomie? The volunteers behind Djuma Cam" width="1280" height="720" allow="autoplay; encrypted-media; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  <p>The footage on Djuma Cam is thanks to the zoomies, volunteers around the world who give up their time to watch and steer the camera 24 hours a day. This ten-minute film shows how they share the shifts, how the controls work and how they find and follow animals.</p>
+</section>"""
 zoomie_screenshot = """
 <figure class="zoomie-screenshot">
   <img src="/assets/zoomie-dashboard.jpg" alt="The Djuma Zoomie dashboard showing two birds in the night camera view, with directional and zoom controls on the right." width="1440" height="675">
@@ -215,7 +221,7 @@ for slug, name, summary, content in NATURECAM_COMPONENTS:
         for other_slug, other_name, _, _ in NATURECAM_COMPONENTS if other_slug != slug
     )
     demo = slug == 'hosana'
-    figure = hosana_story + comparison + "</section>" + practice if demo else zoomie_screenshot if slug == 'zoomie-dashboard' else ''
+    figure = hosana_story + comparison + "</section>" + practice if demo else zoomie_film + zoomie_screenshot if slug == 'zoomie-dashboard' else ''
     page(f'/naturecam/{slug}/', f'{name} | NatureCam', summary, f'''
 <div class="subhero">
 <div class="breadcrumbs"><a href="/">OpenXeroth</a> / <a href="/naturecam/">NatureCam</a> / {name}</div>
